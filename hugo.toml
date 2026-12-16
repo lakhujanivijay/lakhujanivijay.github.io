@@ -65,9 +65,9 @@ enableEmoji = true
     url = "/#faq"
     weight = 25
   [[menu.main]]
-    identifier = "writing"
-    name = "Writing"
-    url = "/writing/"
+    identifier = "articles"
+    name = "Articles"
+    url = "/articles/"
     weight = 30
   [[menu.main]]
     identifier = "about"

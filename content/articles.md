@@ -1,10 +1,12 @@
 ---
-title: "Writing"
+title: "Articles"
 layout: "single"
 description: "Articles, essays, and interviews on bioinformatics, genomics, and career growth."
+aliases:
+  - /writing/
 ---
 
-Essays and interviews on **bioinformatics**, **NGS**, **clinical genomics**, and **building a career in computational biology**.
+Articles and interviews on **bioinformatics**, **NGS**, **clinical genomics**, and **building a career in computational biology**.
 
 <div class="writing-hub">
   <a href="https://www.linkedin.com/in/lakhujanivijay/recent-activity/articles/" rel="noopener">LinkedIn articles</a>

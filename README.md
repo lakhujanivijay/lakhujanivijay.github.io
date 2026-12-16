@@ -7,7 +7,7 @@ Hugo mentorship landing site (PaperMod + custom conversion layout). **Live:** [l
 - `data/landing.yaml` — hero, tracks, packages, FAQ, booking URL
 - `assets/css/extended/custom.css` — visual design
 - `layouts/_partials/*.html` — section markup
-- `content/writing.md`, `content/about.md` — inner pages
+- `content/articles.md`, `content/about.md` — inner pages
 
 ## Local preview
 

@@ -145,6 +145,7 @@
         const shouldShow = pastHero && !atBooking;
         floater.hidden = !shouldShow;
         floater.classList.toggle("is-visible", shouldShow);
+        document.body.classList.toggle("chat-offset-launcher", shouldShow);
       };
 
       dismissBtn?.addEventListener("click", () => {

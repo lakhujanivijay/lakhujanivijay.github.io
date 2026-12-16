@@ -130,29 +130,3 @@ booking:
   title: "Ready for a clear next step?"
   body: "Book a 1:1 on Topmate. You'll leave with prioritized actions—not more tabs open on 'best NGS course 2025'."
   cta: "Book on Topmate"
-
-chat:
-  title: "Quick questions"
-  greeting: "Hi! I can help with common questions about Vijay's 1:1 mentorship. Pick a topic below or type your question—when you're ready, I'll point you to booking."
-  placeholder: "Ask about careers, learning path, booking…"
-  book_cta: "Book 1:1 on Topmate"
-  fallback: "That's a great question for a live conversation. Vijay covers edge cases and personal situations in 1:1 sessions—there's no one-size-fits-all answer in chat."
-  quick_questions:
-    - label: "Who is mentorship for?"
-      keywords: ["who", "for", "eligible", "student", "biotech", "postgrad", "graduate"]
-      answer: "Mainly bioinformatics postgrads feeling stuck, and biotech/life-science grads moving into dry-lab roles. If you're overwhelmed by tools, pipelines, or job direction, you're in the right place."
-    - label: "How do I book a session?"
-      keywords: ["book", "booking", "topmate", "schedule", "appointment", "price", "cost", "fee"]
-      answer: "Use the Book 1:1 buttons on this site—they open Topmate, where you can see session types, pricing, and Vijay's availability."
-    - label: "What happens in a 1:1?"
-      keywords: ["what", "session", "call", "cover", "topics", "mentorship", "1:1", "one on one"]
-      answer: "You bring your goal (job, PhD, or transition). Vijay helps prioritize skills, portfolio ideas, resume/interview angles, and a realistic learning sequence—so you leave with next steps, not more confusion."
-    - label: "Do I need to know coding already?"
-      keywords: ["coding", "code", "python", "linux", "beginner", "experience", "skill"]
-      answer: "No—you don't need to be expert. Sessions start where you are. Many learners begin with terminal basics, then Python/R and NGS concepts, mapped to the role you want."
-    - label: "Transition from biotech?"
-      keywords: ["transition", "wet lab", "wet-lab", "dry lab", "dry-lab", "biotech", "biology"]
-      answer: "Yes—that's a common path. A 1:1 usually maps your biology background to a 90-day style plan: Linux + scripting fundamentals, one pipeline project, and how to present that story to employers."
-    - label: "Interview & resume help?"
-      keywords: ["interview", "resume", "cv", "linkedin", "job", "hiring"]
-      answer: "Absolutely. Many sessions focus on how to explain projects, tighten your resume, and prepare for bioinformatics analyst interviews—with honest feedback, not generic templates."

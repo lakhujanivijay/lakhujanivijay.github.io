@@ -1,9 +1,4 @@
-{{- partial "chat-widget.html" . }}
 {{- $landing := resources.Get "js/landing.js" }}
 {{- if $landing }}
 <script src="{{ ($landing | minify | fingerprint).Permalink }}" defer></script>
-{{- end }}
-{{- $chat := resources.Get "js/chat.js" }}
-{{- if $chat }}
-<script src="{{ ($chat | minify | fingerprint).Permalink }}" defer></script>
 {{- end }}

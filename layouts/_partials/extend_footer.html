@@ -1,0 +1,4 @@
+{{- $js := resources.Get "js/landing.js" }}
+{{- if $js }}
+<script src="{{ ($js | minify | fingerprint).Permalink }}" defer></script>
+{{- end }}

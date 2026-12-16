@@ -1,0 +1,15 @@
+{{- $d := hugo.Data.landing.testimonials }}
+<section class="section section-muted" id="testimonials">
+  <div class="section-head">
+    <h2>{{ $d.title }}</h2>
+    <p class="section-lead">{{ $d.note }}</p>
+  </div>
+  <div class="card-grid three-col">
+    {{- range $d.items }}
+    <blockquote class="card quote-card">
+      <p>“{{ .quote }}”</p>
+      <footer class="mono">— {{ .role }}</footer>
+    </blockquote>
+    {{- end }}
+  </div>
+</section>

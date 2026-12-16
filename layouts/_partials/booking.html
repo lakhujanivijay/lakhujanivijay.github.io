@@ -1,0 +1,16 @@
+{{- $d := hugo.Data.landing }}
+{{- $b := $d.booking }}
+<section class="section booking" id="book">
+  <div class="booking-inner">
+    <h2>{{ $b.title }}</h2>
+    <p class="booking-body">{{ $b.body }}</p>
+    <a class="btn btn-primary btn-lg" href="{{ $d.booking_url }}" rel="noopener" target="_blank">{{ $b.cta }}</a>
+    <p class="booking-links">
+      <a href="https://www.linkedin.com/in/lakhujanivijay/" rel="noopener">LinkedIn</a>
+      ·
+      <a href="https://github.com/lakhujanivijay" rel="noopener">GitHub</a>
+      ·
+      <a href="https://theinterviewportal.com/2025/04/02/bioinformatician-interview-6/" rel="noopener">Interview</a>
+    </p>
+  </div>
+</section>

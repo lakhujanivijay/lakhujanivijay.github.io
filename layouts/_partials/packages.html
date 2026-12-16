@@ -1,0 +1,22 @@
+{{- $d := hugo.Data.landing }}
+{{- $p := $d.packages }}
+{{- $book := $d.booking_url }}
+<section class="section section-muted" id="packages">
+  <div class="section-head">
+    <h2>{{ $p.title }}</h2>
+    <p class="section-lead">{{ $p.subtitle }}</p>
+  </div>
+  <div class="card-grid three-col">
+    {{- range $p.cards }}
+    <article class="card card-package">
+      <p class="package-meta mono">{{ .duration }}</p>
+      <h3>{{ .name }}</h3>
+      <p class="package-for"><strong>Best for:</strong> {{ .best_for }}</p>
+      <ul class="check-list">
+        {{- range .outcomes }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      <a class="btn btn-secondary btn-block" href="{{ $book }}" rel="noopener" target="_blank">{{ .cta }}</a>
+    </article>
+    {{- end }}
+  </div>
+</section>

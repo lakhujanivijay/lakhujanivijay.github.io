@@ -1,0 +1,129 @@
+booking_url: "https://topmate.io/lakhujanivijay"
+
+hero:
+  eyebrow: "Bioinformatics mentorship · 1:1 guidance"
+  headline: "Stop guessing your next step in bioinformatics."
+  subheadline: |
+    Pipelines feel overwhelming. Tool names blur together. You're not sure if you're "industry ready"—or how to jump from biotech into dry-lab work.
+    **Get a clear roadmap in a 1:1 session** with someone who's spent 14+ years across IT, CRO, clinical genomics, and product.
+  primary_cta: "Book your 1:1 roadmap call"
+  secondary_cta: "Explore the learning path"
+  avatar: "https://avatars.githubusercontent.com/u/9314053?s=400&v=4"
+
+trust:
+  - "14+ years in bioinformatics & clinical genomics"
+  - "Head of Clinical Bioinformatics · Director of Product Experience"
+  - "Mentoring: Python · R · Linux · NGS · transcriptomics · career moves"
+  - "Featured on The Interview Portal"
+
+tracks:
+  tab1_label: "I'm a biotech grad transitioning"
+  tab1_title: "From wet lab to dry lab—without the panic"
+  tab1_body: |
+    You know biology; now you need **Linux, scripting, and NGS intuition**. In a 1:1 we map your current skills to a **90-day learning plan**: what to learn first, what to ignore, and which portfolio projects prove you're hireable.
+  tab1_bullets:
+    - "Transition roadmap: biotech → bioinformatics analyst"
+    - "Tool stack primer: terminal, Python/R, and pipeline thinking"
+    - "First portfolio project ideas recruiters actually notice"
+  tab2_label: "I'm a bioinformatics grad feeling stuck"
+  tab2_title: "Unstick your path—projects, tools, jobs, or PhD"
+  tab2_body: |
+    You've taken courses but still feel lost on **which tools matter**, **what to build**, or **how to interview**. We tighten your story, pick the right stack for your goal, and turn confusion into a **concrete action plan**.
+  tab2_bullets:
+    - "Portfolio & GitHub strategy for job / PhD applications"
+    - "Tool selection for NGS, transcriptomics, and clinical genomics roles"
+    - "Interview narrative + mock direction (where you're stuck)"
+
+topics:
+  title: "What we cover in 1:1 sessions"
+  items:
+    - title: "Career roadmap"
+      desc: "Choose industry vs academia, shortlist roles, and sequence your next 3–6 months."
+    - title: "Learning plan"
+      desc: "Prioritize Linux, Python/R, and NGS—aligned to your background and time."
+    - title: "Portfolio projects"
+      desc: "Ideas that demonstrate pipeline thinking, not tutorial copy-paste."
+    - title: "Resume & LinkedIn"
+      desc: "Translate biotech or trainee bioinformatics work into credible bullet points."
+    - title: "Interview prep"
+      desc: "Technical and behavioral framing for bioinformatics analyst roles."
+    - title: "Clinical genomics context"
+      desc: "How lab software, reporting, and regulated environments actually work."
+
+packages:
+  title: "Pick the clarity you need"
+  subtitle: "All sessions run on Topmate—choose a format that matches where you are."
+  cards:
+    - name: "Roadmap call"
+      duration: "~45 min"
+      best_for: "Stuck on direction or overwhelmed by options"
+      outcomes:
+        - "Personalized learning & career sequence"
+        - "What to learn now vs later"
+        - "Action items for the next 30 days"
+      cta: "Book roadmap call"
+    - name: "Resume + narrative"
+      duration: "~30–45 min"
+      best_for: "Applications not getting responses"
+      outcomes:
+        - "Resume structure & bullet rewrites"
+        - "LinkedIn headline & story alignment"
+        - "How to talk about projects honestly"
+      cta: "Book resume session"
+    - name: "Interview readiness"
+      duration: "~45 min"
+      best_for: "Screening or technical loops coming up"
+      outcomes:
+        - "Role-specific prep checklist"
+        - "How to explain pipelines & tradeoffs"
+        - "Confidence plan for weak areas"
+      cta: "Book interview prep"
+
+roadmap:
+  title: "A sensible learning path (high level)"
+  steps:
+    - step: "01"
+      title: "Terminal confidence"
+      desc: "Navigate Linux, files, and basic automation—your daily workspace in bioinformatics."
+    - step: "02"
+      title: "Scripting"
+      desc: "Python or R for manipulation; shell for glue. Small scripts beat passive tutorials."
+    - step: "03"
+      title: "NGS foundations"
+      desc: "FASTQ → alignment → counts/variants; know what each step *means* biologically."
+    - step: "04"
+      title: "One showcase project"
+      desc: "End-to-end analysis with README, reproducibility, and a clear biological question."
+    - step: "05"
+      title: "Position & apply"
+      desc: "Resume, GitHub, and interview story aligned to the roles you actually want."
+
+testimonials:
+  title: "What mentees are looking for"
+  note: "Outcomes vary by starting point—these reflect common goals from 1:1 sessions."
+  items:
+    - quote: "I finally had a ordered list of what to learn after my MSc—instead of ten random YouTube playlists."
+      role: "MSc Bioinformatics"
+    - quote: "As a biotech grad, I needed permission to start small with Linux and one pipeline. The roadmap made it doable."
+      role: "Biotech → bioinformatics transition"
+    - quote: "We reworked how I explain my project in interviews. I stopped apologizing for 'only' student work."
+      role: "Job-seeking graduate"
+
+faq:
+  title: "FAQ"
+  items:
+    - q: "Who is this for?"
+      a: "Graduates and postgraduates in bioinformatics who feel stuck, plus biotech/life-science grads serious about moving into dry-lab/computational roles."
+    - q: "Do I need to be an expert coder?"
+      a: "No. Sessions meet you where you are. We prioritize the minimum viable skills for your target role and build from there."
+    - q: "How do I book?"
+      a: "Use the Book 1:1 buttons—they open Topmate where you can see availability, pricing, and session types."
+    - q: "What should I prepare?"
+      a: "Bring your CV (if you have one), links to coursework or GitHub, and a short note on your goal (job, PhD, or transition). No perfect portfolio required."
+    - q: "Does this replace university advising?"
+      a: "No. This is independent mentorship focused on industry-style roadmaps and hiring realities—not a substitute for your university supervisor."
+
+booking:
+  title: "Ready for a clear next step?"
+  body: "Book a 1:1 on Topmate. You'll leave with prioritized actions—not more tabs open on 'best NGS course 2025'."
+  cta: "Book on Topmate"

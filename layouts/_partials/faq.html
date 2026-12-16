@@ -1,0 +1,14 @@
+{{- $d := hugo.Data.landing.faq }}
+<section class="section" id="faq">
+  <div class="section-head">
+    <h2>{{ $d.title }}</h2>
+  </div>
+  <div class="faq-list">
+    {{- range $d.items }}
+    <details class="faq-item">
+      <summary>{{ .q }}</summary>
+      <p>{{ .a }}</p>
+    </details>
+    {{- end }}
+  </div>
+</section>

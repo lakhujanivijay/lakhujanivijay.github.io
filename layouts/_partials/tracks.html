@@ -1,0 +1,31 @@
+{{- $d := hugo.Data.landing }}
+{{- $t := $d.tracks }}
+<section class="section section-muted" id="tracks">
+  <div class="section-head">
+    <h2>Choose your track</h2>
+    <p class="section-lead">See how a single 1:1 session maps to your situation.</p>
+  </div>
+  <div class="tracks" data-tracks>
+    <div class="track-tabs" role="tablist">
+      <button type="button" class="track-tab is-active" role="tab" aria-selected="true" data-tab="transition">{{ $t.tab1_label }}</button>
+      <button type="button" class="track-tab" role="tab" aria-selected="false" data-tab="stuck">{{ $t.tab2_label }}</button>
+    </div>
+    <div class="track-panel is-active" role="tabpanel" data-panel="transition">
+      <h3>{{ $t.tab1_title }}</h3>
+      <div class="md-content">{{ $t.tab1_body | markdownify }}</div>
+      <ul class="check-list">
+        {{- range $t.tab1_bullets }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    <div class="track-panel" role="tabpanel" data-panel="stuck" hidden>
+      <h3>{{ $t.tab2_title }}</h3>
+      <div class="md-content">{{ $t.tab2_body | markdownify }}</div>
+      <ul class="check-list">
+        {{- range $t.tab2_bullets }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    <p class="tracks-cta">
+      <a class="btn btn-primary" href="{{ $d.booking_url }}" rel="noopener" target="_blank">Book your 1:1 roadmap call</a>
+    </p>
+  </div>
+</section>

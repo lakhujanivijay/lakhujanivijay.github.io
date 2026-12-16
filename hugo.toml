@@ -12,7 +12,7 @@ enableEmoji = true
 [params]
   env = "production"
   title = "Vijay Lakhujani"
-  description = "Director of Product Experience · Head of Clinical Bioinformatics. Genomics, clinical software, and bioinformatics mentorship."
+  description = "1:1 bioinformatics mentorship for graduates and biotech transitions—roadmaps, portfolios, and interview prep. Book on Topmate."
   author = "Vijay Lakhujani"
   images = ["/images/social-image.png"]
 
@@ -24,29 +24,7 @@ enableEmoji = true
   defaultTheme = "dark"
 
   [params.profileMode]
-    enabled = true
-    title = "Vijay Lakhujani"
-    subtitle = "Director of Product Experience · Head of Clinical Bioinformatics · 14+ years in genomics & clinical bioinformatics · Career mentorship"
-    imageUrl = "https://avatars.githubusercontent.com/u/9314053?s=400&v=4"
-    imageWidth = 140
-    imageHeight = 140
-    imageTitle = "Vijay Lakhujani"
-
-[[params.profileMode.buttons]]
-  name = "Book 1:1"
-  url = "https://topmate.io/lakhujanivijay"
-
-[[params.profileMode.buttons]]
-  name = "Career interview"
-  url = "https://theinterviewportal.com/2025/04/02/bioinformatician-interview-6/"
-
-[[params.profileMode.buttons]]
-  name = "Articles & writing"
-  url = "/writing/"
-
-[[params.profileMode.buttons]]
-  name = "Resume"
-  url = "/files/resume.pdf"
+    enabled = false
 
 [[params.socialIcons]]
   name = "github"
@@ -62,15 +40,40 @@ enableEmoji = true
 
 [menu]
   [[menu.main]]
+    identifier = "who"
+    name = "Who it's for"
+    url = "/#who-for"
+    weight = 5
+  [[menu.main]]
+    identifier = "topics"
+    name = "Topics"
+    url = "/#topics"
+    weight = 10
+  [[menu.main]]
+    identifier = "roadmap"
+    name = "Roadmap"
+    url = "/#roadmap"
+    weight = 15
+  [[menu.main]]
+    identifier = "testimonials"
+    name = "Testimonials"
+    url = "/#testimonials"
+    weight = 20
+  [[menu.main]]
+    identifier = "faq"
+    name = "FAQ"
+    url = "/#faq"
+    weight = 25
+  [[menu.main]]
     identifier = "writing"
     name = "Writing"
     url = "/writing/"
-    weight = 10
+    weight = 30
   [[menu.main]]
     identifier = "about"
     name = "About"
     url = "/about/"
-    weight = 20
+    weight = 35
 
 [taxonomies]
   category = "categories"

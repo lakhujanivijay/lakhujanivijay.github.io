@@ -1,0 +1,22 @@
+{{- $d := hugo.Data.landing.roadmap }}
+<section class="section" id="roadmap">
+  <div class="section-head">
+    <h2>{{ $d.title }}</h2>
+    <p class="section-lead">Not a replacement for your degree—a realistic sequence many hires expect you to be working toward.</p>
+  </div>
+  <ol class="roadmap-steps">
+    {{- range $d.steps }}
+    <li class="roadmap-step">
+      <span class="roadmap-num mono">{{ .step }}</span>
+      <div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .desc }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+  <p class="roadmap-footer">
+    <a class="btn btn-primary" href="{{ hugo.Data.landing.booking_url }}" rel="noopener" target="_blank">Get your personalized version in a 1:1</a>
+    <a class="link-inline" href="/writing/">Read articles &amp; essays →</a>
+  </p>
+</section>

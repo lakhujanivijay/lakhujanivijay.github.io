@@ -1,0 +1,73 @@
+baseURL = "https://lakhujanivijay.github.io/"
+locale = "en-us"
+title = "Vijay Lakhujani"
+theme = "PaperMod"
+
+enableRobotsTXT = true
+enableEmoji = true
+
+[minify]
+  disableXML = true
+
+[params]
+  env = "production"
+  title = "Vijay Lakhujani"
+  description = "Bioinformatics leader, product experience, and 1:1 mentorship. Clinical bioinformatics, genomics, and programming."
+  author = "Vijay Lakhujani"
+  images = ["/images/social-image.png"]
+
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+  defaultTheme = "auto"
+
+  [params.homeInfoParams]
+    Title = "Vijay Lakhujani"
+    Content = """
+Director of Product Experience and Head of Clinical Bioinformatics — 14+ years in bioinformatics and genomics.
+
+[Book a 1:1 session](https://topmate.io/lakhujanivijay) on Topmate, or read the [about](/about/) page.
+"""
+
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/lakhujanivijay"
+
+[[params.socialIcons]]
+  name = "linkedin"
+  url = "https://www.linkedin.com/in/lakhujanivijay/"
+
+[[params.socialIcons]]
+  name = "email"
+  url = "mailto:lakhujanivijay@gmail.com"
+
+[[params.socialIcons]]
+  name = "linktree"
+  title = "Book 1:1 (Topmate)"
+  url = "https://topmate.io/lakhujanivijay"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 20
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup.goldmark.renderer]
+  unsafe = true

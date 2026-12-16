@@ -4,12 +4,50 @@
     <h2>{{ $d.title }}</h2>
     <p class="section-lead">{{ $d.note }}</p>
   </div>
-  <div class="card-grid testimonials-grid">
-    {{- range $d.items }}
-    <blockquote class="card quote-card">
-      <p>“{{ .quote }}”</p>
-      <footer class="mono">— {{ .name | default .role }}</footer>
-    </blockquote>
-    {{- end }}
+  <div
+    class="testimonial-carousel"
+    data-carousel
+    tabindex="0"
+    aria-roledescription="carousel"
+    aria-label="Mentee testimonials"
+  >
+    <div class="carousel-viewport">
+      <div class="carousel-track" data-carousel-track>
+        {{- range $i, $item := $d.items }}
+        <blockquote
+          class="card quote-card carousel-slide"
+          data-carousel-slide
+          id="testimonial-slide-{{ add $i 1 }}"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ add $i 1 }} of {{ len $d.items }}"
+          {{ if ne $i 0 }}aria-hidden="true"{{ end }}
+        >
+          <p>“{{ $item.quote }}”</p>
+          <footer class="mono">— {{ $item.name | default $item.role }}</footer>
+        </blockquote>
+        {{- end }}
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous testimonial">
+        ‹
+      </button>
+      <div class="carousel-dots" data-carousel-dots role="tablist" aria-label="Choose testimonial">
+        {{- range $i, $_ := $d.items }}
+        <button
+          type="button"
+          role="tab"
+          class="carousel-dot{{ if eq $i 0 }} is-active{{ end }}"
+          data-carousel-dot="{{ $i }}"
+          aria-label="Testimonial {{ add $i 1 }}"
+          aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+        ></button>
+        {{- end }}
+      </div>
+      <button type="button" class="carousel-btn" data-carousel-next aria-label="Next testimonial">
+        ›
+      </button>
+    </div>
   </div>
 </section>

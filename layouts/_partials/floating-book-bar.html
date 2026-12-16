@@ -1,0 +1,18 @@
+{{- $book := hugo.Data.landing.booking_url | default "https://topmate.io/lakhujanivijay" }}
+<aside
+  class="floating-book-bar"
+  id="floating-book"
+  aria-label="Book a session"
+  hidden
+>
+  <p class="floating-book-text">
+    <strong>Book your 1:1</strong>
+    <span class="floating-book-sub">Roadmap · resume · interview prep</span>
+  </p>
+  <a class="btn btn-primary floating-book-cta" href="{{ $book }}" rel="noopener" target="_blank">
+    Book on Topmate
+  </a>
+  <button type="button" class="floating-book-dismiss" id="floating-book-dismiss" aria-label="Hide booking bar">
+    ×
+  </button>
+</aside>

@@ -144,11 +144,94 @@ body {
   color: transparent;
 }
 
+.hero-typewriter-wrap {
+  min-height: 2.6rem;
+  margin: 0.35rem 0 1rem;
+  font-size: clamp(1rem, 2.5vw, 1.12rem);
+  line-height: 1.45;
+}
+
+.hero-typewriter-prefix {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.hero-typewriter {
+  color: var(--accent-2);
+  font-weight: 500;
+}
+
+.hero-typewriter-cursor {
+  color: var(--accent);
+  margin-left: 1px;
+  animation: blink-cursor 1s steps(2, start) infinite;
+}
+
+@keyframes blink-cursor {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-typewriter-cursor {
+    animation: none;
+    visibility: hidden;
+  }
+}
+
 .hero-sub {
   color: var(--secondary);
   font-size: 1.05rem;
   line-height: 1.6;
   margin-bottom: 1.5rem;
+}
+
+.contact-icons-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+  width: 100%;
+}
+
+.contact-icons-row .social-icons {
+  gap: 0.55rem;
+}
+
+.contact-icons-row .social-icons svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-icon-extra {
+  display: inline-flex;
+  width: 2.1rem;
+  height: 2.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent) !important;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-icon-extra:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.25);
+}
+
+.contact-icon-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.post-content .contact-icons-row {
+  margin-bottom: 1.25rem;
 }
 
 .hero-cta {

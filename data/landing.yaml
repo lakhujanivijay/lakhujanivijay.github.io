@@ -3,6 +3,13 @@ booking_url: "https://topmate.io/lakhujanivijay"
 hero:
   eyebrow: "Bioinformatics mentorship · 1:1 guidance"
   headline: "Stop guessing your next step in bioinformatics."
+  typewriter_prefix: "Are you "
+  typewriter_lines:
+    - "a bioinformatics graduate feeling stuck?"
+    - "a biotech grad moving into dry-lab work?"
+    - "confused between academia and industry?"
+    - "lost on where to start in bioinformatics?"
+    - "unsure which skills employers actually want?"
   subheadline: |
     Pipelines feel overwhelming. Tool names blur together. You're not sure if you're "industry ready"—or how to jump from biotech into dry-lab work.
     **Get a clear roadmap in a 1:1 session** with someone who's spent 14+ years across IT, CRO, clinical genomics, and product.

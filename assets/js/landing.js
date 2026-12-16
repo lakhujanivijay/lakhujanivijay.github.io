@@ -41,6 +41,58 @@
     });
   });
 
+  /* Hero typewriter */
+  const twEl = document.querySelector("[data-typewriter]");
+  const twData = document.getElementById("hero-typewriter-data");
+  if (twEl && twData) {
+    let lines = [];
+    try {
+      lines = JSON.parse(twData.textContent);
+    } catch (e) {
+      lines = [];
+    }
+  if (lines.length) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      twEl.textContent = lines[0];
+    } else {
+      let lineIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+      const typeMs = 42;
+      const deleteMs = 24;
+      const pauseMs = 2200;
+
+      const tick = () => {
+        const line = lines[lineIndex];
+        if (!deleting) {
+          charIndex += 1;
+          twEl.textContent = line.slice(0, charIndex);
+          if (charIndex >= line.length) {
+            window.setTimeout(() => {
+              deleting = true;
+              tick();
+            }, pauseMs);
+            return;
+          }
+          window.setTimeout(tick, typeMs);
+        } else {
+          charIndex -= 1;
+          twEl.textContent = line.slice(0, charIndex);
+          if (charIndex <= 0) {
+            deleting = false;
+            lineIndex = (lineIndex + 1) % lines.length;
+            window.setTimeout(tick, typeMs);
+            return;
+          }
+          window.setTimeout(tick, deleteMs);
+        }
+      };
+      tick();
+    }
+  }
+  }
+
   /* Mermaid (roadmap diagram on home) */
   const mermaidEl = document.querySelector(".mermaid");
   if (mermaidEl) {

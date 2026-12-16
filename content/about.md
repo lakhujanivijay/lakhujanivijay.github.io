@@ -5,6 +5,8 @@ layout: "single"
 
 <img class="about-avatar" src="https://avatars.githubusercontent.com/u/9314053?s=400&v=4" alt="Vijay Lakhujani" width="128" height="128" />
 
+{{< contact-icons >}}
+
 Hey — I'm **Vijay**. If you're reading this, you might be juggling course notes, GitHub repos, and job posts and wondering whether you're on the right track. I've been exactly where you are.
 
 I didn't start with everything figured out. I chose bioinformatics when teachers were skeptical, learned Linux from scratch, and slowly moved from analyst work to leading **clinical bioinformatics** and **genomics software** teams. Today I'm **Director of Product Experience** and **Head of Clinical Bioinformatics** — but I still remember when pipelines and job descriptions felt like another language.

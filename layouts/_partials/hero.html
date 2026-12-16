@@ -6,6 +6,17 @@
     <div class="hero-copy">
       <p class="eyebrow mono">{{ $h.eyebrow }}</p>
       <h1 class="hero-title">{{ $h.headline }}</h1>
+      <p class="hero-typewriter-wrap">
+        <span class="hero-typewriter-prefix">{{ $h.typewriter_prefix }}</span><span
+          class="hero-typewriter"
+          id="hero-typewriter"
+          data-typewriter
+          aria-live="polite"
+        ></span><span class="hero-typewriter-cursor" aria-hidden="true">|</span>
+      </p>
+      <script type="application/json" id="hero-typewriter-data">
+        {{ $h.typewriter_lines | jsonify }}
+      </script>
       <div class="hero-sub md-content">{{ $h.subheadline | markdownify }}</div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ $book }}" rel="noopener" target="_blank">{{ $h.primary_cta }}</a>
@@ -15,6 +26,7 @@
     <div class="hero-visual">
       <div class="hero-card">
         <img src="{{ $h.avatar }}" alt="Vijay Lakhujani" width="140" height="140" class="hero-avatar" loading="eager" decoding="async" />
+        {{- partial "contact-icons.html" . }}
         <p class="hero-card-name">Vijay Lakhujani</p>
         <p class="hero-card-role">Clinical bioinformatics · mentorship</p>
         <pre class="hero-terminal mono" aria-hidden="true"><code>$ mentorship --goal clarity

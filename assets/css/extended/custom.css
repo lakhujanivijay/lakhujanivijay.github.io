@@ -1,0 +1,138 @@
+/* Minimal futuristic — dark-first accent */
+:root[data-theme="dark"] {
+  --theme: #05080f;
+  --entry: rgba(12, 18, 32, 0.92);
+  --primary: #e8edf7;
+  --secondary: #8b9cb8;
+  --tertiary: rgba(56, 189, 248, 0.12);
+  --content: #c5d0e6;
+  --border: rgba(56, 189, 248, 0.15);
+  --code-bg: rgba(15, 23, 42, 0.9);
+}
+
+:root[data-theme="light"] {
+  --theme: #f4f7fc;
+  --entry: #ffffff;
+  --border: rgba(14, 116, 144, 0.2);
+  --tertiary: rgba(14, 116, 144, 0.1);
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(99, 102, 241, 0.06), transparent);
+  background-attachment: fixed;
+}
+
+.header {
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.main .profile h1 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  background: linear-gradient(120deg, var(--primary) 30%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.main .profile .profile_inner > span {
+  max-width: 36rem;
+  line-height: 1.55;
+  color: var(--secondary);
+  font-size: 1.02rem;
+}
+
+.profile .button {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.profile .button:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.2);
+  transform: translateY(-1px);
+}
+
+.profile .button-inner {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.social-icons a {
+  opacity: 0.85;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+.social-icons a:hover {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+}
+
+.home-strip {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--secondary);
+  max-width: 28rem;
+}
+
+.home-strip a {
+  color: #38bdf8;
+}
+
+.writing-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.writing-list li {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--entry);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.writing-list li:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+}
+
+.writing-list a {
+  font-weight: 500;
+}
+
+.writing-meta {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--secondary);
+}
+
+.writing-hub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.writing-hub a {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.writing-hub a:hover {
+  border-color: rgba(56, 189, 248, 0.5);
+}

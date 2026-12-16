@@ -4,11 +4,11 @@
     <h2>{{ $d.title }}</h2>
     <p class="section-lead">{{ $d.note }}</p>
   </div>
-  <div class="card-grid three-col">
+  <div class="card-grid testimonials-grid">
     {{- range $d.items }}
     <blockquote class="card quote-card">
       <p>“{{ .quote }}”</p>
-      <footer class="mono">— {{ .role }}</footer>
+      <footer class="mono">— {{ .name | default .role }}</footer>
     </blockquote>
     {{- end }}
   </div>

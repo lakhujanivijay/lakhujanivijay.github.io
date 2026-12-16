@@ -99,15 +99,17 @@ roadmap:
       desc: "Resume, GitHub, and interview story aligned to the roles you actually want."
 
 testimonials:
-  title: "What mentees are looking for"
-  note: "Outcomes vary by starting point—these reflect common goals from 1:1 sessions."
+  title: "What mentees say"
+  note: "Feedback from 1:1 sessions on Topmate."
   items:
-    - quote: "I finally had a ordered list of what to learn after my MSc—instead of ten random YouTube playlists."
-      role: "MSc Bioinformatics"
-    - quote: "As a biotech grad, I needed permission to start small with Linux and one pipeline. The roadmap made it doable."
-      role: "Biotech → bioinformatics transition"
-    - quote: "We reworked how I explain my project in interviews. I stopped apologizing for 'only' student work."
-      role: "Job-seeking graduate"
+    - quote: "The 1:1 session was incredibly helpful. I got a lot of clarity on the mistakes and skills I need to focus on, and your insights into the field and hiring process really boosted my confidence."
+      name: "Vaidehi Pathak"
+    - quote: "Very helpful appropriate career guidance—got an idea of what might work out for me. I highly recommend Vijay sir for anything related to bioinformatics."
+      name: "Amit Ambesange"
+    - quote: "Mr. Vijay guided me through the entire interview process, helping me understand how to approach and answer questions effectively. He emphasized being well-prepared to showcase my projects and explain them with clarity and confidence. He also helped me improve my resume and recommended valuable courses for my future growth. I'm truly grateful for his mentorship—it gave me a much clearer and more structured approach to interviews."
+      name: "Arun Prajapati"
+    - quote: "Thank you, Vijay, for the wonderful session. Through the session, I have gained a clearer understanding of which role suits me best."
+      name: "Jaya Kanta Gorain"
 
 faq:
   title: "FAQ"

@@ -384,9 +384,21 @@ body {
 }
 
 /* Quotes */
+.testimonials-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .quote-card p {
   font-style: italic;
   margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .quote-card footer {

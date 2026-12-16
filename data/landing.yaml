@@ -12,13 +12,18 @@ hero:
     - "unsure which skills employers actually want?"
   subheadline: |
     Pipelines feel overwhelming. Tool names blur together. You're not sure if you're "industry ready"—or how to jump from biotech into dry-lab work.
-    **Get a clear roadmap in a 1:1 session** with someone who's spent 14+ years across IT, CRO, clinical genomics, and product.
+    **Get a clear roadmap in a 1:1 session** with someone who's spent 15+ years across IT, CRO, clinical genomics, and product.
   primary_cta: "Book your 1:1 roadmap call"
   secondary_cta: "Explore the learning path"
   avatar: "https://avatars.githubusercontent.com/u/9314053?s=400&v=4"
+  card_role: "Director of Product Experience · Head of Clinical Bioinformatics"
+  card_highlights:
+    - "15+ years in bioinformatics & genomics"
+    - "Clinical software & NGS pipelines"
+    - "Biostars moderator · 1:1 mentorship"
 
 trust:
-  - "14+ years in bioinformatics & clinical genomics"
+  - "15+ years in bioinformatics & clinical genomics"
   - "Head of Clinical Bioinformatics · Director of Product Experience"
   - "Mentoring: Python · R · Linux · NGS · transcriptomics · career moves"
   - "Featured on The Interview Portal"

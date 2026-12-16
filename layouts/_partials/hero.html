@@ -14,9 +14,7 @@
           aria-live="polite"
         ></span><span class="hero-typewriter-cursor" aria-hidden="true">|</span>
       </p>
-      <script type="application/json" id="hero-typewriter-data">
-        {{ $h.typewriter_lines | jsonify }}
-      </script>
+      <script type="application/json" id="hero-typewriter-data">[{{- range $i, $line := $h.typewriter_lines }}{{- if $i }},{{- end }}{{- $line | jsonify }}{{- end }}]</script>
       <div class="hero-sub md-content">{{ $h.subheadline | markdownify }}</div>
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ $book }}" rel="noopener" target="_blank">{{ $h.primary_cta }}</a>
@@ -28,10 +26,12 @@
         <img src="{{ $h.avatar }}" alt="Vijay Lakhujani" width="140" height="140" class="hero-avatar" loading="eager" decoding="async" />
         {{- partial "contact-icons.html" . }}
         <p class="hero-card-name">Vijay Lakhujani</p>
-        <p class="hero-card-role">Clinical bioinformatics · mentorship</p>
-        <pre class="hero-terminal mono" aria-hidden="true"><code>$ mentorship --goal clarity
-→ roadmap.py ... done
-→ next: book 1:1</code></pre>
+        <p class="hero-card-role">{{ $h.card_role }}</p>
+        <ul class="hero-highlights">
+          {{- range $h.card_highlights }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
       </div>
     </div>
   </div>

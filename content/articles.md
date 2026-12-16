@@ -16,6 +16,10 @@ Articles and interviews on **bioinformatics**, **NGS**, **clinical genomics**, a
 
 <ul class="writing-list">
   <li>
+    <a href="https://www.linkedin.com/pulse/beyond-black-box-why-bioinformatics-tools-need-better-design-bxtsf/" rel="noopener">Beyond the black box: why bioinformatics tools need better design</a>
+    <span class="writing-meta">LinkedIn · UX, clinical bioinformatics, and product thinking for analysts</span>
+  </li>
+  <li>
     <a href="https://theinterviewportal.com/2025/04/02/bioinformatician-interview-6/" rel="noopener">Bioinformatician Interview — The Interview Portal</a>
     <span class="writing-meta">Apr 2025 · Career path, clinical genomics, and choosing bioinformatics</span>
   </li>

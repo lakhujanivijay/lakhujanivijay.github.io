@@ -280,25 +280,38 @@ body {
 
 .hero-card-role {
   color: var(--secondary);
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin: 0 0 0.85rem;
+  max-width: 16rem;
 }
 
-.hero-terminal {
+.hero-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
   text-align: left;
-  background: #0a0f18;
-  border-radius: var(--radius);
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--accent);
-  overflow-x: auto;
 }
 
-[data-theme="light"] .hero-terminal {
-  background: #0f172a;
-  color: #5eead4;
+.hero-highlights li {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--content);
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 6%, var(--entry));
+}
+
+.hero-highlights li::before {
+  content: "◆ ";
+  color: var(--accent);
+  font-size: 0.55rem;
+  vertical-align: middle;
 }
 
 /* Buttons */

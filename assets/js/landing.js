@@ -47,50 +47,62 @@
   if (twEl && twData) {
     let lines = [];
     try {
-      lines = JSON.parse(twData.textContent);
+      const parsed = JSON.parse(twData.textContent.trim());
+      lines = Array.isArray(parsed)
+        ? parsed
+        : typeof parsed === "string"
+          ? JSON.parse(parsed)
+          : [];
     } catch (e) {
       lines = [];
     }
-  if (lines.length) {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      twEl.textContent = lines[0];
-    } else {
-      let lineIndex = 0;
-      let charIndex = 0;
-      let deleting = false;
-      const typeMs = 42;
-      const deleteMs = 24;
-      const pauseMs = 2200;
+    if (!Array.isArray(lines)) lines = [];
 
-      const tick = () => {
-        const line = lines[lineIndex];
-        if (!deleting) {
-          charIndex += 1;
-          twEl.textContent = line.slice(0, charIndex);
-          if (charIndex >= line.length) {
-            window.setTimeout(() => {
-              deleting = true;
-              tick();
-            }, pauseMs);
+    if (lines.length) {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        twEl.textContent = lines[0];
+      } else {
+        let lineIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+        let timer = null;
+
+        const schedule = (fn, ms) => {
+          if (timer) window.clearTimeout(timer);
+          timer = window.setTimeout(fn, ms);
+        };
+
+        const step = () => {
+          const line = String(lines[lineIndex] || "");
+          if (!deleting) {
+            charIndex = Math.min(charIndex + 1, line.length);
+            twEl.textContent = line.slice(0, charIndex);
+            if (charIndex >= line.length) {
+              schedule(() => {
+                deleting = true;
+                step();
+              }, 2000);
+              return;
+            }
+            schedule(step, 45);
             return;
           }
-          window.setTimeout(tick, typeMs);
-        } else {
-          charIndex -= 1;
+
+          charIndex = Math.max(charIndex - 1, 0);
           twEl.textContent = line.slice(0, charIndex);
           if (charIndex <= 0) {
             deleting = false;
             lineIndex = (lineIndex + 1) % lines.length;
-            window.setTimeout(tick, typeMs);
+            schedule(step, 400);
             return;
           }
-          window.setTimeout(tick, deleteMs);
-        }
-      };
-      tick();
+          schedule(step, 28);
+        };
+
+        step();
+      }
     }
-  }
   }
 
   /* Mermaid (roadmap diagram on home) */

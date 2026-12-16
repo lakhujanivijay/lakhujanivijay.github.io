@@ -27,7 +27,7 @@ enableEmoji = true
     enabled = true
     title = "Vijay Lakhujani"
     subtitle = "Director of Product Experience · Head of Clinical Bioinformatics · 14+ years in genomics & clinical bioinformatics · Career mentorship"
-    imageUrl = "images/social-image.png"
+    imageUrl = "https://avatars.githubusercontent.com/u/9314053?s=400&v=4"
     imageWidth = 140
     imageHeight = 140
     imageTitle = "Vijay Lakhujani"

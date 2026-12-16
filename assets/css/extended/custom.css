@@ -533,22 +533,6 @@ body {
   color: var(--accent-2) !important;
 }
 
-.roadmap-mermaid-wrap {
-  margin-bottom: 2rem;
-  padding: 1.25rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: calc(var(--radius) + 2px);
-  background: color-mix(in srgb, var(--entry) 85%, transparent);
-  overflow-x: auto;
-  text-align: center;
-}
-
-.roadmap-mermaid-wrap pre.mermaid {
-  margin: 0;
-  background: transparent;
-  font-family: inherit;
-}
-
 /* Testimonials grid */
 .testimonials-grid {
   grid-template-columns: 1fr;

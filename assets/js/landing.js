@@ -105,21 +105,6 @@
     }
   }
 
-  /* Mermaid (roadmap diagram on home) */
-  const mermaidEl = document.querySelector(".mermaid");
-  if (mermaidEl) {
-    import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")
-      .then(({ default: mermaid }) => {
-        const htmlTheme = document.documentElement.getAttribute("data-theme");
-        const theme = htmlTheme === "light" ? "default" : "dark";
-        mermaid.initialize({ startOnLoad: false, theme, securityLevel: "loose" });
-        return mermaid.run({ nodes: [mermaidEl] });
-      })
-      .catch(() => {
-        mermaidEl.classList.add("mermaid-fallback");
-      });
-  }
-
   /* Floating book bar */
   const floater = document.getElementById("floating-book");
   const dismissBtn = document.getElementById("floating-book-dismiss");

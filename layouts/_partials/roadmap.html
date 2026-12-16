@@ -4,6 +4,16 @@
     <h2>{{ $d.title }}</h2>
     <p class="section-lead">Not a replacement for your degree—a realistic sequence many hires expect you to be working toward.</p>
   </div>
+  <div class="roadmap-mermaid-wrap">
+    <pre class="mermaid">
+flowchart LR
+  s1["01 Terminal confidence"] --> s2["02 Scripting"]
+  s2 --> s3["03 NGS foundations"]
+  s3 --> s4["04 Showcase project"]
+  s4 --> s5["05 Position and apply"]
+  s5 --> book(("Book 1:1 for your plan"))
+    </pre>
+  </div>
   <ol class="roadmap-steps">
     {{- range $d.steps }}
     <li class="roadmap-step">

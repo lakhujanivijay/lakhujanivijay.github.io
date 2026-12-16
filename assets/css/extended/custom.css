@@ -437,33 +437,31 @@ body {
   color: var(--accent-2) !important;
 }
 
-/* Testimonial carousel */
-.testimonial-carousel {
-  max-width: 42rem;
-  margin: 0 auto;
-}
-
-.carousel-viewport {
-  overflow: hidden;
+.roadmap-mermaid-wrap {
+  margin-bottom: 2rem;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--border);
   border-radius: calc(var(--radius) + 2px);
+  background: color-mix(in srgb, var(--entry) 85%, transparent);
+  overflow-x: auto;
+  text-align: center;
 }
 
-.carousel-track {
-  display: flex;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel-track {
-    transition: none;
-  }
-}
-
-.carousel-slide {
-  flex: 0 0 100%;
+.roadmap-mermaid-wrap pre.mermaid {
   margin: 0;
-  min-height: 12rem;
+  background: transparent;
+  font-family: inherit;
+}
+
+/* Testimonials grid */
+.testimonials-grid {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 .quote-card p {
@@ -476,53 +474,6 @@ body {
 .quote-card footer {
   color: var(--secondary);
   font-size: 0.85rem;
-}
-
-.carousel-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.carousel-btn {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--entry);
-  color: var(--primary);
-  font-size: 1.35rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.carousel-btn:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 16px rgba(45, 212, 191, 0.2);
-}
-
-.carousel-dots {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.carousel-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: var(--tertiary);
-  cursor: pointer;
-  transition: transform 0.2s, background 0.2s;
-}
-
-.carousel-dot.is-active {
-  background: var(--accent);
-  transform: scale(1.25);
 }
 
 /* Floating book bar */

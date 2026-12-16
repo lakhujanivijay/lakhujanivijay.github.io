@@ -41,86 +41,19 @@
     });
   });
 
-  /* Testimonial carousel */
-  const carousel = document.querySelector("[data-carousel]");
-  if (carousel) {
-    const track = carousel.querySelector("[data-carousel-track]");
-    const slides = carousel.querySelectorAll("[data-carousel-slide]");
-    const prevBtn = carousel.querySelector("[data-carousel-prev]");
-    const nextBtn = carousel.querySelector("[data-carousel-next]");
-    const dots = carousel.querySelectorAll("[data-carousel-dot]");
-    const n = slides.length;
-    let index = 0;
-    let autoplayTimer = null;
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const intervalMs = 8000;
-
-    function goTo(i) {
-      index = (i + n) % n;
-      track.style.transform = `translateX(-${index * 100}%)`;
-      slides.forEach((slide, j) => {
-        slide.setAttribute("aria-hidden", j !== index ? "true" : "false");
+  /* Mermaid (roadmap diagram on home) */
+  const mermaidEl = document.querySelector(".mermaid");
+  if (mermaidEl) {
+    import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")
+      .then(({ default: mermaid }) => {
+        const htmlTheme = document.documentElement.getAttribute("data-theme");
+        const theme = htmlTheme === "light" ? "default" : "dark";
+        mermaid.initialize({ startOnLoad: false, theme, securityLevel: "loose" });
+        return mermaid.run({ nodes: [mermaidEl] });
+      })
+      .catch(() => {
+        mermaidEl.classList.add("mermaid-fallback");
       });
-      dots.forEach((dot, j) => {
-        const active = j === index;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", active ? "true" : "false");
-      });
-    }
-
-    function next() {
-      goTo(index + 1);
-    }
-    function prev() {
-      goTo(index - 1);
-    }
-
-    function startAutoplay() {
-      if (prefersReducedMotion || n < 2) return;
-      stopAutoplay();
-      autoplayTimer = window.setInterval(next, intervalMs);
-    }
-    function stopAutoplay() {
-      if (autoplayTimer) {
-        window.clearInterval(autoplayTimer);
-        autoplayTimer = null;
-      }
-    }
-
-    prevBtn?.addEventListener("click", () => {
-      prev();
-      startAutoplay();
-    });
-    nextBtn?.addEventListener("click", () => {
-      next();
-      startAutoplay();
-    });
-    dots.forEach((dot) => {
-      dot.addEventListener("click", () => {
-        goTo(Number(dot.getAttribute("data-carousel-dot")));
-        startAutoplay();
-      });
-    });
-
-    carousel.addEventListener("mouseenter", stopAutoplay);
-    carousel.addEventListener("mouseleave", startAutoplay);
-    carousel.addEventListener("focusin", stopAutoplay);
-    carousel.addEventListener("focusout", startAutoplay);
-
-    carousel.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        prev();
-        startAutoplay();
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        next();
-        startAutoplay();
-      }
-    });
-
-    goTo(0);
-    startAutoplay();
   }
 
   /* Floating book bar */

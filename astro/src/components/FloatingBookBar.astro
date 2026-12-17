@@ -3,34 +3,52 @@ import { getLanding } from '../lib/landing';
 const { booking_url } = getLanding();
 ---
 
-<div
-  id="floating-book"
-  class="pointer-events-none fixed bottom-0 left-0 right-0 z-40 translate-y-full opacity-0 transition duration-300"
-  aria-hidden="true"
->
-  <div class="container-site pb-4">
-    <div
-      class="surface pointer-events-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 shadow-2xl sm:px-5"
-    >
-      <p class="text-sm font-medium text-[var(--text)]">Ready for a clear next step?</p>
-      <a href={booking_url} class="btn-primary text-sm" target="_blank" rel="noopener noreferrer"> Book on Topmate </a>
-    </div>
-  </div>
-</div>
+<aside class="floating-book-bar" id="floating-book" aria-label="Book a session" hidden>
+  <p class="floating-book-text">
+    <strong>Book your 1:1</strong>
+    <span class="floating-book-sub">Roadmap · resume · interview prep</span>
+  </p>
+  <a class="btn-primary floating-book-cta" href={booking_url} target="_blank" rel="noopener noreferrer">
+    Book on Topmate
+  </a>
+  <button type="button" class="floating-book-dismiss" id="floating-book-dismiss" aria-label="Hide booking bar">
+    ×
+  </button>
+</aside>
 
 <script>
-  const bar = document.getElementById('floating-book');
-  if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const show = () => {
-    if (window.scrollY > 480) {
-      bar.classList.remove('translate-y-full', 'opacity-0');
-      bar.setAttribute('aria-hidden', 'false');
-    } else {
-      bar.classList.add('translate-y-full', 'opacity-0');
-      bar.setAttribute('aria-hidden', 'true');
-    }
-  };
-  show();
-  window.addEventListener('scroll', show, { passive: true });
+  const floater = document.getElementById('floating-book');
+  const dismissBtn = document.getElementById('floating-book-dismiss');
+  const hero = document.getElementById('hero');
+  const bookSection = document.getElementById('book');
+  const storageKey = 'floating-book-dismissed';
+
+  if (!floater || !hero) {
+    /* no-op */
+  } else if (sessionStorage.getItem(storageKey) === '1') {
+    floater.hidden = true;
+  } else {
+    const syncBar = () => {
+      const heroRect = hero.getBoundingClientRect();
+      const pastHero = heroRect.bottom < 80;
+      let atBooking = false;
+      if (bookSection) {
+        const bookRect = bookSection.getBoundingClientRect();
+        atBooking = bookRect.top < window.innerHeight * 0.6;
+      }
+      const shouldShow = pastHero && !atBooking;
+      floater.hidden = !shouldShow;
+      floater.classList.toggle('is-visible', shouldShow);
+    };
+
+    dismissBtn?.addEventListener('click', () => {
+      floater.hidden = true;
+      floater.classList.remove('is-visible');
+      sessionStorage.setItem(storageKey, '1');
+    });
+
+    window.addEventListener('scroll', syncBar, { passive: true });
+    window.addEventListener('resize', syncBar, { passive: true });
+    syncBar();
   }
 </script>

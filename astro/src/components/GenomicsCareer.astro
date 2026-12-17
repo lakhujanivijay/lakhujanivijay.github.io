@@ -28,14 +28,11 @@ const career = c as {
       <div class="prose-site text-sm" set:html={richText(career.msc_phd_body)} />
     </article>
 
-    <ol class="relative mb-12 space-y-0 border-l border-[var(--border)] pl-6 sm:pl-8">
+    <ol class="career-timeline mb-12">
       {
         career.levels.map((level, i) => (
-          <li class="relative pb-10 last:pb-0">
-            <span
-              class="absolute -left-[calc(0.75rem+1px)] top-1 flex size-6 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--accent-dim)_50%,transparent)] bg-[var(--bg)] font-mono text-[10px] font-semibold text-[var(--accent)]"
-              aria-hidden="true"
-            >
+          <li>
+            <span class="career-step-marker" aria-hidden="true">
               {i + 1}
             </span>
             <p class="text-highlight-dim font-mono text-xs uppercase tracking-wider">

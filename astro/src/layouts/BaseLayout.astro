@@ -17,8 +17,24 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
+    <script is:inline>
+      (function () {
+        var t = localStorage.getItem('pref-theme');
+        var dark = localStorage.getItem('pref-dark-variant');
+        var html = document.documentElement;
+        if (t === 'light' || t === 'slate' || t === 'dark') {
+          html.dataset.theme = t;
+        } else {
+          html.dataset.theme = dark === 'slate' ? 'slate' : 'dark';
+        }
+        var colors = { dark: '#0a0908', slate: '#0c0e12', light: '#f7f4ef' };
+        var c = colors[html.dataset.theme] || colors.dark;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', c);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />

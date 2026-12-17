@@ -1,5 +1,6 @@
 ---
 import { getLanding } from '../lib/landing';
+import ThemeSwitcher from './ThemeSwitcher.astro';
 
 const { booking_url } = getLanding();
 
@@ -32,8 +33,11 @@ const nav = [
         ))
       }
     </nav>
-    <a href={booking_url} class="btn-primary shrink-0 text-xs sm:text-sm" target="_blank" rel="noopener noreferrer">
-      Book 1:1
-    </a>
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <ThemeSwitcher />
+      <a href={booking_url} class="btn-primary text-xs sm:text-sm" target="_blank" rel="noopener noreferrer">
+        Book 1:1
+      </a>
+    </div>
   </div>
 </header>

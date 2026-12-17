@@ -1,0 +1,72 @@
+---
+import { THEMES } from '../lib/theme';
+---
+
+<div class="theme-switcher flex shrink-0 items-center gap-1.5 sm:gap-2">
+  <button
+    type="button"
+    id="theme-toggle"
+    class="theme-toggle"
+    accesskey="t"
+    title="Toggle light / dark (Alt+T)"
+    aria-label="Toggle light and dark mode"
+  >
+    <svg class="theme-icon theme-icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+    <svg class="theme-icon theme-icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+  </button>
+  <select id="theme-palette" class="theme-palette-select" aria-label="Color palette">
+    {THEMES.map((t) => (
+      <option value={t.id}>{t.label}</option>
+    ))}
+  </select>
+</div>
+
+<script>
+  import { DARK_VARIANT_KEY, THEME_STORAGE_KEY, themeColor } from '../lib/theme';
+
+  type SiteTheme = 'dark' | 'light' | 'slate';
+
+  const toggle = document.getElementById('theme-toggle');
+  const select = document.getElementById('theme-palette') as HTMLSelectElement | null;
+  const html = document.documentElement;
+
+  const readTheme = (): SiteTheme => {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY) as SiteTheme | null;
+    if (stored === 'light' || stored === 'slate' || stored === 'dark') return stored;
+    return 'dark';
+  };
+
+  const applyTheme = (theme: SiteTheme) => {
+    html.dataset.theme = theme;
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    if (theme === 'dark' || theme === 'slate') {
+      localStorage.setItem(DARK_VARIANT_KEY, theme);
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', themeColor(theme));
+    if (select) select.value = theme;
+  };
+
+  const syncUi = () => {
+    const theme = readTheme();
+    html.dataset.theme = theme;
+    if (select) select.value = theme;
+  };
+
+  syncUi();
+
+  toggle?.addEventListener('click', () => {
+    const current = readTheme();
+    if (current === 'light') {
+      const lastDark = (localStorage.getItem(DARK_VARIANT_KEY) as SiteTheme) || 'dark';
+      applyTheme(lastDark === 'slate' ? 'slate' : 'dark');
+    } else {
+      applyTheme('light');
+    }
+  });
+
+  select?.addEventListener('change', () => {
+    const next = select.value as SiteTheme;
+    applyTheme(next);
+  });
+</script>

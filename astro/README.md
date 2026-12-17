@@ -31,3 +31,4 @@ npm run preview   # optional: serve astro/dist/
 
 - [Astro 5](https://astro.build/) + [Tailwind CSS 3](https://tailwindcss.com/)
 - Fonts: Instrument Sans (display), DM Sans (body), IBM Plex Mono (labels)
+- **Themes:** Warm dark (default), **Slate lab**, Paper light — sun/moon toggle + palette menu in header. See [THEMES.md](./THEMES.md).

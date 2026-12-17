@@ -889,6 +889,25 @@ body {
   font-size: 0.9rem;
 }
 
+.starter-pack-embed-fallback {
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.starter-pack-embed-fallback .btn-primary,
+.starter-pack-embed-fallback .btn {
+  margin-top: 1rem;
+  display: inline-block;
+}
+
+.starter-pack-external .btn-primary {
+  margin-right: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
 /* FAQ */
 .faq-item {
   border: 1px solid var(--border);

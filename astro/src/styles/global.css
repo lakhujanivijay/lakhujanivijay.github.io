@@ -470,6 +470,16 @@
     min-height: 20rem;
   }
 
+  .starter-pack-embed-fallback {
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    line-height: var(--leading-body);
+  }
+
+  .starter-pack-embed-fallback.hidden {
+    display: none;
+  }
+
   .starter-pack-content h2 {
     font-size: clamp(1.25rem, 2.5vw, 1.45rem);
     margin: 2.25rem 0 0.75rem;

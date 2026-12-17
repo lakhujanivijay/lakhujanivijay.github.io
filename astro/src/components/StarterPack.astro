@@ -11,6 +11,7 @@ const formUrl = show ? (pack.google_form_url || embed.replace('?embedded=true', 
 const configured = show && isGoogleFormConfigured(embed, formUrl);
 const thanksUrl = pack?.thanks_url || '/thanks/';
 const guideUrl = pack?.guide_url || '/starter-pack/';
+const embedSrc = embed || (formUrl ? `${formUrl}${formUrl.includes('?') ? '&' : '?'}embedded=true` : '');
 ---
 
 {
@@ -36,25 +37,42 @@ const guideUrl = pack?.guide_url || '/starter-pack/';
               Form URL not set yet. Add google_form_embed in data/landing.yaml (see docs/STARTER_PACK.md).
             </p>
           )}
-          <p class="mt-6 flex flex-wrap gap-4">
-            <a href={guideUrl} class="link-accent">Preview the pack (no signup)</a>
+          <p class="mt-6 flex flex-wrap items-center gap-3">
             {configured && (
-              <a href={formUrl} class="link-accent" target="_blank" rel="noopener noreferrer">
+              <a href={formUrl} class="btn-primary" target="_blank" rel="noopener noreferrer">
                 {pack.open_form_cta}
               </a>
             )}
+            <a href={guideUrl} class="link-accent">Preview the pack (no signup)</a>
           </p>
         </div>
 
-        <div class="starter-pack-form surface overflow-hidden">
+        <div
+          class="starter-pack-form surface overflow-hidden"
+          id="starter-pack-form-host"
+          data-form-url={formUrl}
+          data-embed-src={embedSrc}
+        >
           {configured ? (
-            <iframe
-              title="Request the bioinformatics starter pack"
-              src={embed || `${formUrl}?embedded=true`}
-              class="starter-pack-iframe"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            />
+            <>
+              <div id="starter-pack-embed-fallback" class="starter-pack-embed-fallback hidden">
+                <p class="text-sm text-[var(--text-muted)]">
+                  Google won’t show the embedded form on <strong class="text-[var(--text)]">localhost</strong> (403). It
+                  works on the live HTTPS site. Open the form in a new tab to test locally.
+                </p>
+                <a href={formUrl} class="btn-primary mt-4" target="_blank" rel="noopener noreferrer">
+                  {pack.open_form_cta}
+                </a>
+              </div>
+              <iframe
+                id="starter-pack-iframe"
+                title="Request the bioinformatics starter pack"
+                src={embedSrc}
+                class="starter-pack-iframe"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              />
+            </>
           ) : (
             <div class="flex min-h-[20rem] flex-col items-center justify-center gap-3 p-8 text-center text-sm text-[var(--text-muted)]">
               <p>Google Form embed will appear here once configured.</p>
@@ -66,3 +84,17 @@ const guideUrl = pack?.guide_url || '/starter-pack/';
     </section>
   )
 }
+
+<script>
+  function applyStarterPackLocalFallback() {
+    const local = /localhost|127\.0\.0\.1/.test(window.location.hostname);
+    if (!local) return;
+    const iframe = document.getElementById('starter-pack-iframe');
+    const fallback = document.getElementById('starter-pack-embed-fallback');
+    if (!iframe || !fallback) return;
+    iframe.classList.add('hidden');
+    fallback.classList.remove('hidden');
+  }
+  applyStarterPackLocalFallback();
+  document.addEventListener('astro:page-load', applyStarterPackLocalFallback);
+</script>

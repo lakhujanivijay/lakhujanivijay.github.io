@@ -4,7 +4,9 @@ Students request the **free bioinformatics starter pack** via an embedded Google
 
 ## 1. Create the Google Form
 
-**Via code (Gemini + Apps Script):** copy the prompt from [`GEMINI_GOOGLE_FORM_PROMPT.md`](./GEMINI_GOOGLE_FORM_PROMPT.md) into Gemini, run the script at [script.google.com](https://script.google.com), then paste embed URLs into `landing.yaml`.
+**Via Apps Script (recommended):** use the ready-made scripts in [`google-apps-script/`](./google-apps-script/README.md) → [script.google.com](https://script.google.com) → run `createStarterPackForm`.
+
+**Via Gemini:** copy the prompt from [`GEMINI_GOOGLE_FORM_PROMPT.md`](./GEMINI_GOOGLE_FORM_PROMPT.md) if you want to regenerate or extend the scripts.
 
 **Manually:**
 
@@ -35,6 +37,8 @@ starter_pack:
 ```
 
 4. Redeploy Hugo and/or rebuild Astro.
+
+**Local preview:** Google blocks the embedded iframe on `localhost` (403). Use **Open form in a new tab** on the Starter pack section, or test the embed after deploy on `https://lakhujanivijay.github.io`.
 
 ## 3. Deliver the pack
 

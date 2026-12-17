@@ -139,4 +139,14 @@
       showBar();
     }
   }
+
+  /* Google Forms iframe → 403 on localhost; show fallback */
+  if (/localhost|127\.0\.0\.1/.test(window.location.hostname)) {
+    const iframe = document.getElementById("starter-pack-iframe");
+    const fallback = document.getElementById("starter-pack-embed-fallback");
+    if (iframe && fallback) {
+      iframe.hidden = true;
+      fallback.hidden = false;
+    }
+  }
 })();

@@ -3,8 +3,8 @@ booking_url: "https://topmate.io/lakhujanivijay"
 # Google Form: name + email (required), phone optional. See docs/STARTER_PACK.md
 starter_pack:
   enabled: true
-  google_form_embed: ""
-  google_form_url: ""
+  google_form_embed: "https://docs.google.com/forms/d/e/1FAIpQLSfMhmCaes3O8iuvGIcawM9KMfNsgIx03ui7WvGRWCFa8vRu5A/viewform?embedded=true"
+  google_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSfMhmCaes3O8iuvGIcawM9KMfNsgIx03ui7WvGRWCFa8vRu5A/viewform"
   title: "Free bioinformatics starter pack"
   lead: "A practical PDF-style roadmap: what to learn first, what to skip, and how to structure your first NGS portfolio project—no spam, no fake urgency."
   includes:

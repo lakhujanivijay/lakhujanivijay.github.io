@@ -63,6 +63,13 @@ body {
 .header-sticky .menu.menu-landing a:not(.btn-nav-cta) {
   padding: 0.35rem 0.1rem;
   line-height: 1.35;
+  font-size: 0.98rem;
+}
+
+@media (min-width: 901px) {
+  .header-sticky .menu.menu-landing a:not(.btn-nav-cta) {
+    font-size: 1.02rem;
+  }
 }
 
 @media (min-width: 901px) {
@@ -81,6 +88,8 @@ body {
 .main:has(.landing-home) {
   max-width: min(1140px, 100%);
   padding-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 .landing-home .section {
@@ -97,15 +106,18 @@ body {
 }
 
 .section-head h2 {
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
   letter-spacing: -0.02em;
   margin-bottom: 0.5rem;
+  line-height: 1.2;
 }
 
 .section-lead {
   color: var(--secondary);
   max-width: 42rem;
   margin-bottom: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 /* Hero */
@@ -129,12 +141,12 @@ body {
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   margin-bottom: 0.75rem;
 }
 
 .hero-title {
-  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  font-size: clamp(2rem, 4.5vw, 3rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
   margin-bottom: 1rem;
@@ -147,8 +159,8 @@ body {
 .hero-typewriter-wrap {
   min-height: 2.6rem;
   margin: 0.35rem 0 1rem;
-  font-size: clamp(1rem, 2.5vw, 1.12rem);
-  line-height: 1.45;
+  font-size: clamp(1.0625rem, 2.5vw, 1.25rem);
+  line-height: 1.55;
 }
 
 .hero-typewriter-prefix {
@@ -384,7 +396,8 @@ body {
   list-style: none;
   padding: 0;
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
   color: var(--secondary);
 }
 
@@ -436,8 +449,14 @@ body {
 }
 
 .card h3 {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.card p {
+  font-size: 1.02rem;
+  line-height: 1.65;
 }
 
 .card-accent {
@@ -464,7 +483,8 @@ body {
   margin: 0.75rem 0 1rem;
   padding-left: 1.2rem;
   color: var(--content);
-  font-size: 0.92rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
 }
 
 .check-list li {

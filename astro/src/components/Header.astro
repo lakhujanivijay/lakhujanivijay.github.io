@@ -22,13 +22,13 @@ const nav = [
   style="background: color-mix(in srgb, var(--bg) 85%, transparent); height: var(--header-h);"
 >
   <div class="container-site flex h-full items-center justify-between gap-4">
-    <a href="/" class="font-display text-sm font-semibold tracking-tight sm:text-base" style="font-family: var(--font-display)">
+    <a href="/" class="font-display text-base font-semibold tracking-tight sm:text-lg" style="font-family: var(--font-display)">
       Vijay Lakhujani
     </a>
     <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
       {
         nav.map((item) => (
-          <a href={item.href} class="text-sm text-[var(--text-muted)] transition hover:text-[var(--text)]">
+          <a href={item.href} class="text-base text-[var(--text-muted)] transition hover:text-[var(--text)]">
             {item.label}
           </a>
         ))
@@ -36,7 +36,7 @@ const nav = [
     </nav>
     <div class="flex shrink-0 items-center gap-2 sm:gap-3">
       <ThemeSwitcher />
-      <a href={booking_url} class="btn-primary text-xs sm:text-sm" target="_blank" rel="noopener noreferrer">
+      <a href={booking_url} class="btn-primary" target="_blank" rel="noopener noreferrer">
         Book 1:1
       </a>
     </div>

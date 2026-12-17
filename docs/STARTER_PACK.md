@@ -4,6 +4,10 @@ Students request the **free bioinformatics starter pack** via an embedded Google
 
 ## 1. Create the Google Form
 
+**Via code (Gemini + Apps Script):** copy the prompt from [`GEMINI_GOOGLE_FORM_PROMPT.md`](./GEMINI_GOOGLE_FORM_PROMPT.md) into Gemini, run the script at [script.google.com](https://script.google.com), then paste embed URLs into `landing.yaml`.
+
+**Manually:**
+
 1. Go to [Google Forms](https://forms.google.com) → Blank form.
 2. Title: **Free bioinformatics starter pack**
 3. Add questions:

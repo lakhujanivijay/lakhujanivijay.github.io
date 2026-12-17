@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const hub = [
+  { label: 'LinkedIn articles', href: 'https://www.linkedin.com/in/lakhujanivijay/recent-activity/articles/' },
+  { label: 'Medium', href: 'https://medium.com/@lakhujanivijay' },
+  { label: 'Featured interview', href: 'https://theinterviewportal.com/2025/04/02/bioinformatician-interview-6/' },
+];
+
+const posts = [
+  {
+    title: 'Beyond the black box: why bioinformatics tools need better design',
+    href: 'https://www.linkedin.com/pulse/beyond-black-box-why-bioinformatics-tools-need-better-design-bxtsf/',
+    meta: 'LinkedIn · UX, clinical bioinformatics, and product thinking for analysts',
+  },
+  {
+    title: 'Bioinformatician Interview — The Interview Portal',
+    href: 'https://theinterviewportal.com/2025/04/02/bioinformatician-interview-6/',
+    meta: 'Apr 2025 · Career path, clinical genomics, and choosing bioinformatics',
+  },
+  {
+    title: '4 skills you need to master sequencing data analysis',
+    href: 'https://www.linkedin.com/pulse/4-skills-you-need-master-sequencing-data-analysis-vijay-lakhujani',
+    meta: 'LinkedIn · Linux, R, shell automation, and programming for NGS',
+  },
+  {
+    title: '3 reasons bash scripts are preferable for NGS pipelines',
+    href: 'https://www.linkedin.com/pulse/3-reasons-why-bash-scripts-are-preferable-ngs-analysis-vijay-lakhujani',
+    meta: 'LinkedIn · Automation and reproducible workflows',
+  },
+  {
+    title: 'How do I start with R programming?',
+    href: 'https://www.linkedin.com/pulse/how-do-i-start-r-programming-vijay-lakhujani',
+    meta: 'LinkedIn · Getting started with R for genomics',
+  },
+];
+---
+
+<BaseLayout title="Articles — Vijay Lakhujani" description="Articles and interviews on bioinformatics, genomics, and career growth.">
+  <article class="section-pad container-site max-w-2xl">
+    <h1 class="section-title mb-4">Articles</h1>
+    <p class="lead mb-8">
+      Articles and interviews on <strong class="text-white">bioinformatics</strong>, <strong class="text-white">NGS</strong>, <strong class="text-white">clinical genomics</strong>, and building a career in computational biology.
+    </p>
+
+    <div class="mb-10 flex flex-wrap gap-3">
+      {
+        hub.map((h) => (
+          <a href={h.href} class="btn-ghost text-sm" target="_blank" rel="noopener noreferrer">
+            {h.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <ul class="space-y-6 border-t border-[var(--border)] pt-8">
+      {
+        posts.map((p) => (
+          <li>
+            <a href={p.href} class="text-base font-semibold text-white hover:text-teal-200" target="_blank" rel="noopener noreferrer">
+              {p.title}
+            </a>
+            <p class="mt-1 text-sm text-[var(--text-muted)]">{p.meta}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-10 text-sm text-[var(--text-muted)]">
+      More posts appear on <a class="link-accent" href="https://www.linkedin.com/in/lakhujanivijay/" target="_blank" rel="noopener noreferrer">LinkedIn</a> over time — this page highlights a few favorites.
+    </p>
+  </article>
+</BaseLayout>

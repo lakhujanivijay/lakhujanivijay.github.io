@@ -1,0 +1,28 @@
+---
+import { getLanding } from '../lib/landing';
+const { roadmap, booking_url } = getLanding();
+---
+
+<section id="skills" class="section-pad">
+  <div class="container-site">
+    <h2 class="section-title mb-3">{roadmap.title}</h2>
+    <p class="lead mb-10 max-w-2xl">Not a replacement for your degree—a realistic sequence many hires expect you to be working toward.</p>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        roadmap.steps.map((step) => (
+          <article class="surface flex flex-col p-4 lg:p-5">
+            <span class="font-mono text-sm font-semibold text-teal-400">{step.step}</span>
+            <h3 class="mt-2 text-sm font-semibold leading-snug text-white sm:text-base">{step.title}</h3>
+            <p class="mt-2 flex-1 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">{step.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a href={booking_url} class="btn-primary text-sm" target="_blank" rel="noopener noreferrer">
+        Get your personalized version in a 1:1
+      </a>
+      <a href="/articles/" class="link-accent">Read articles →</a>
+    </div>
+  </div>
+</section>

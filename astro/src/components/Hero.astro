@@ -1,0 +1,116 @@
+---
+import { getLanding } from '../lib/landing';
+import { richText } from '../lib/markdown';
+
+const { hero, booking_url } = getLanding();
+const h = hero as {
+  eyebrow: string;
+  headline: string;
+  typewriter_prefix: string;
+  typewriter_lines: string[];
+  subheadline: string;
+  primary_cta: string;
+  secondary_cta: string;
+  avatar: string;
+  card_role: string;
+  card_highlights: string[];
+};
+
+const social = [
+  { label: 'GitHub', href: 'https://github.com/lakhujanivijay' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lakhujanivijay/' },
+  { label: 'Email', href: 'mailto:lakhujanivijay@gmail.com' },
+  { label: 'Topmate', href: booking_url },
+  { label: 'Biostars', href: 'https://www.biostars.org/user/lakhujanivijay/' },
+];
+---
+
+<section class="section-pad pt-10 sm:pt-14">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <div class="max-w-xl">
+      <p class="eyebrow mb-4">{h.eyebrow}</p>
+      <h1 class="display-title mb-5">{h.headline}</h1>
+      <p class="mb-2 text-lg text-[var(--text-muted)]">
+        <span>{h.typewriter_prefix}</span>
+        <span id="typewriter" class="font-medium text-teal-300" aria-live="polite"></span>
+      </p>
+      <p class="sr-only">{h.typewriter_lines.join(' ')}</p>
+      <div class="prose-site mb-8 max-w-lg text-base" set:html={richText(h.subheadline)} />
+      <div class="flex flex-wrap items-center gap-3">
+        <a href={booking_url} class="btn-primary" target="_blank" rel="noopener noreferrer">{h.primary_cta}</a>
+        <a href="#skills" class="btn-ghost">{h.secondary_cta}</a>
+      </div>
+    </div>
+
+    <div class="surface relative overflow-hidden p-6 sm:p-8">
+      <div
+        class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full opacity-40 blur-3xl"
+        style="background: var(--accent-soft);"
+      >
+      </div>
+      <div class="relative flex flex-col items-center text-center sm:items-start sm:text-left">
+        <img
+          src={h.avatar}
+          alt="Vijay Lakhujani"
+          width="112"
+          height="112"
+          class="mb-5 size-28 rounded-2xl border border-[var(--border)] object-cover shadow-lg"
+          loading="eager"
+        />
+        <p class="mb-3 text-sm font-medium leading-snug text-white">{h.card_role}</p>
+        <ul class="mb-6 w-full space-y-2 text-left text-sm text-[var(--text-muted)]">
+          {h.card_highlights.map((line) => (
+            <li class="flex gap-2">
+              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-teal-400" aria-hidden="true"></span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="flex flex-wrap justify-center gap-2 sm:justify-start">
+          {
+            social.map((s) => (
+              <a
+                href={s.href}
+                class="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition hover:border-teal-500/40 hover:text-white"
+                target={s.href.startsWith('mailto') ? undefined : '_blank'}
+                rel={s.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+              >
+                {s.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ lines: h.typewriter_lines }}>
+  const el = document.getElementById('typewriter');
+  if (el && lines?.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let line = 0;
+    let char = 0;
+    let deleting = false;
+    const tick = () => {
+      const full = lines[line];
+      if (!deleting) {
+        el.textContent = full.slice(0, ++char);
+        if (char === full.length) {
+          deleting = true;
+          setTimeout(tick, 2200);
+          return;
+        }
+      } else {
+        el.textContent = full.slice(0, --char);
+        if (char === 0) {
+          deleting = false;
+          line = (line + 1) % lines.length;
+        }
+      }
+      setTimeout(tick, deleting ? 28 : 42);
+    };
+    tick();
+  } else if (el && lines?.[0]) {
+    el.textContent = lines[0];
+  }
+</script>

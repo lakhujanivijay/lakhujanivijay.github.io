@@ -1,0 +1,113 @@
+---
+import { getLanding } from '../lib/landing';
+import { richText } from '../lib/markdown';
+
+const { tracks, booking_url } = getLanding();
+const t = tracks as {
+  tab1_label: string;
+  tab1_title: string;
+  tab1_body: string;
+  tab1_bullets: string[];
+  tab2_label: string;
+  tab2_title: string;
+  tab2_body: string;
+  tab2_bullets: string[];
+};
+
+const panels = [
+  {
+    id: 'track-1',
+    label: t.tab1_label,
+    title: t.tab1_title,
+    body: t.tab1_body,
+    bullets: t.tab1_bullets,
+  },
+  {
+    id: 'track-2',
+    label: t.tab2_label,
+    title: t.tab2_title,
+    body: t.tab2_body,
+    bullets: t.tab2_bullets,
+  },
+];
+---
+
+<section id="tracks" class="section-pad surface-muted mx-5 max-w-6xl sm:mx-auto sm:px-0">
+  <div class="container-site !px-0 sm:!px-6">
+    <div class="mb-8 max-w-2xl">
+      <h2 class="section-title mb-3">Pick your starting point</h2>
+      <p class="lead">Same mentorship—different entry questions. Tell me which sounds like you.</p>
+    </div>
+
+    <div
+      class="mb-8 inline-flex w-full flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1 sm:w-auto sm:flex-row"
+      role="tablist"
+      aria-label="Mentorship tracks"
+    >
+      {
+        panels.map((p, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${p.id}`}
+            aria-selected={i === 0}
+            aria-controls={p.id}
+            data-track-tab={p.id}
+            class:list={[
+              'track-tab rounded-lg px-4 py-2.5 text-left text-sm font-medium transition sm:text-center',
+              i === 0 ? 'bg-[var(--accent-soft)] text-white' : 'text-[var(--text-muted)] hover:text-white',
+            ]}
+          >
+            {p.label}
+          </button>
+        ))
+      }
+    </div>
+
+    {
+      panels.map((p, i) => (
+        <div
+          id={p.id}
+          role="tabpanel"
+          aria-labelledby={`tab-${p.id}`}
+          data-track-panel={p.id}
+          class:list={['max-w-3xl', i === 0 ? '' : 'hidden']}
+        >
+          <h3 class="mb-3 text-xl font-semibold text-white">{p.title}</h3>
+          <div class="prose-site mb-5 text-sm" set:html={richText(p.body)} />
+          <ul class="mb-6 space-y-2 text-sm text-[var(--text-muted)]">
+            {p.bullets.map((b) => (
+              <li class="flex gap-2">
+                <span class="text-teal-400">→</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={booking_url} class="btn-primary text-sm" target="_blank" rel="noopener noreferrer">
+            Book a session for this path
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll('[data-track-tab]');
+  const panels = document.querySelectorAll('[data-track-panel]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const id = tab.getAttribute('data-track-tab');
+      tabs.forEach((t) => {
+        const on = t.getAttribute('data-track-tab') === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.classList.toggle('bg-[var(--accent-soft)]', on);
+        t.classList.toggle('text-white', on);
+        t.classList.toggle('text-[var(--text-muted)]', !on);
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('hidden', p.getAttribute('data-track-panel') !== id);
+      });
+    });
+  });
+</script>

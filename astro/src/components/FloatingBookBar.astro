@@ -1,0 +1,36 @@
+---
+import { getLanding } from '../lib/landing';
+const { booking_url } = getLanding();
+---
+
+<div
+  id="floating-book"
+  class="pointer-events-none fixed bottom-0 left-0 right-0 z-40 translate-y-full opacity-0 transition duration-300"
+  aria-hidden="true"
+>
+  <div class="container-site pb-4">
+    <div
+      class="surface pointer-events-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 shadow-2xl sm:px-5"
+    >
+      <p class="text-sm font-medium text-white">Ready for a clear next step?</p>
+      <a href={booking_url} class="btn-primary text-sm" target="_blank" rel="noopener noreferrer"> Book on Topmate </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('floating-book');
+  if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const show = () => {
+    if (window.scrollY > 480) {
+      bar.classList.remove('translate-y-full', 'opacity-0');
+      bar.setAttribute('aria-hidden', 'false');
+    } else {
+      bar.classList.add('translate-y-full', 'opacity-0');
+      bar.setAttribute('aria-hidden', 'true');
+    }
+  };
+  show();
+  window.addEventListener('scroll', show, { passive: true });
+  }
+</script>

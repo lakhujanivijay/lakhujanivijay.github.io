@@ -1,0 +1,22 @@
+---
+import { getLanding } from '../lib/landing';
+const { booking, booking_url } = getLanding();
+---
+
+<section id="book" class="section-pad pb-28">
+  <div class="container-site">
+    <div class="relative overflow-hidden rounded-2xl border border-teal-500/25 bg-gradient-to-br from-teal-950/40 to-[var(--bg-elevated)] px-6 py-12 text-center sm:px-12">
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(20,184,166,0.15),transparent_55%)]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative">
+        <h2 class="section-title mb-4">{booking.title}</h2>
+        <p class="lead mx-auto mb-8 max-w-xl">{booking.body}</p>
+        <a href={booking_url} class="btn-primary" target="_blank" rel="noopener noreferrer">
+          {booking.cta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

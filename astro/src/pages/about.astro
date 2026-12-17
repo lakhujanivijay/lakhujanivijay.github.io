@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const bookingUrl = 'https://topmate.io/lakhujanivijay';
+const avatar = 'https://avatars.githubusercontent.com/u/9314053?s=400&v=4';
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/lakhujanivijay' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lakhujanivijay/' },
+  { label: 'Email', href: 'mailto:lakhujanivijay@gmail.com' },
+  { label: 'Topmate 1:1', href: bookingUrl },
+  { label: 'Biostars', href: 'https://www.biostars.org/user/lakhujanivijay/' },
+];
+---
+
+<BaseLayout title="About — Vijay Lakhujani" description="Bioinformatics mentor, clinical genomics leader, Biostars moderator.">
+  <article class="section-pad container-site max-w-2xl">
+    <img
+      src={avatar}
+      alt="Vijay Lakhujani"
+      width="128"
+      height="128"
+      class="mb-6 size-32 rounded-2xl border border-[var(--border)] object-cover"
+    />
+    <div class="mb-8 flex flex-wrap gap-2">
+      {
+        links.map((l) => (
+          <a
+            href={l.href}
+            class="rounded-md border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:text-white"
+            target={l.href.startsWith('mailto') ? undefined : '_blank'}
+            rel={l.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+          >
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="prose-site space-y-6 text-base">
+      <p>
+        Hey — I'm <strong>Vijay</strong>. If you're reading this, you might be juggling course notes, GitHub repos, and job posts and wondering whether you're on the right track. I've been exactly where you are.
+      </p>
+      <p>
+        I didn't start with everything figured out. I chose bioinformatics when teachers were skeptical, learned Linux from scratch, and slowly moved from analyst work to leading <strong>clinical bioinformatics</strong> and <strong>genomics software</strong> teams. Today I'm Director of Product Experience and Head of Clinical Bioinformatics — but I still remember when pipelines and job descriptions felt like another language.
+      </p>
+      <h2 class="text-xl font-semibold text-white">What I do day to day</h2>
+      <p>
+        I build tools and products that labs use for NGS, reporting, and clinical genomics. I also mentor students and grads in 1:1 sessions: roadmaps, portfolios, interviews, and the "what do I learn next?" question.
+      </p>
+      <h2 class="text-xl font-semibold text-white">Biostars moderator</h2>
+      <p>
+        I'm a <a class="link-accent" href="https://www.biostars.org/" target="_blank" rel="noopener noreferrer">Biostars</a> moderator. I answer technical questions there and help researchers and students work through real genomics and computational biology problems.
+      </p>
+      <h2 class="text-xl font-semibold text-white">Mentorship (1:1)</h2>
+      <p>
+        I work with bioinformatics postgrads and biotech grads moving into dry-lab work. We keep it practical: what to learn, what to build, how to talk about your work, and how to prepare for interviews.
+      </p>
+      <p>
+        <a class="btn-primary text-sm" href={bookingUrl} target="_blank" rel="noopener noreferrer">Book a 1:1 on Topmate</a>
+        <a class="link-accent ml-4" href="/">Back to home</a>
+      </p>
+      <h2 class="text-xl font-semibold text-white">Connect</h2>
+      <ul class="list-inside list-disc space-y-2 text-sm text-[var(--text-muted)]">
+        <li>
+          <a class="link-accent" href="https://theinterviewportal.com/2025/04/02/bioinformatician-interview-6/" target="_blank" rel="noopener noreferrer">Career interview — The Interview Portal</a>
+        </li>
+        <li><a class="link-accent" href="/articles/">Articles</a></li>
+      </ul>
+    </div>
+  </article>
+</BaseLayout>

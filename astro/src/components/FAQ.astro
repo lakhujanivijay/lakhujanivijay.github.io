@@ -1,0 +1,23 @@
+---
+import { getLanding } from '../lib/landing';
+const { faq } = getLanding();
+---
+
+<section id="faq" class="section-pad">
+  <h2 class="section-title mb-8 text-center">{faq.title}</h2>
+  <div class="container-site max-w-3xl space-y-2">
+    {
+      faq.items.map((item, i) => (
+        <details class="group surface overflow-hidden" open={i === 0}>
+          <summary class="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-white marker:content-none [&::-webkit-details-marker]:hidden">
+            <span class="flex items-center justify-between gap-3">
+              {item.q}
+              <span class="text-teal-400 transition group-open:rotate-45" aria-hidden="true">+</span>
+            </span>
+          </summary>
+          <div class="border-t border-[var(--border)] px-5 pb-4 pt-2 text-sm leading-relaxed text-[var(--text-muted)]">{item.a}</div>
+        </details>
+      ))
+    }
+  </div>
+</section>

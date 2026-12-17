@@ -1,0 +1,19 @@
+---
+import { getLanding } from '../lib/landing';
+const { trust } = getLanding();
+---
+
+<section class="border-y border-[var(--border)] py-5" aria-label="Credibility">
+  <div class="container-site">
+    <ul class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8 sm:gap-y-2">
+      {
+        trust.map((item) => (
+          <li class="text-center text-xs text-[var(--text-muted)] sm:text-left sm:text-sm">
+            <span class="mr-2 hidden text-teal-400 sm:inline" aria-hidden="true">✓</span>
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

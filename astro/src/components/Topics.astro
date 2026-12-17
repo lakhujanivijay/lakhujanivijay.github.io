@@ -1,0 +1,23 @@
+---
+import { getLanding } from '../lib/landing';
+const { topics } = getLanding();
+---
+
+<section id="topics" class="section-pad">
+  <div class="container-site">
+    <div>
+      <h2 class="section-title mb-3">{topics.title}</h2>
+      <p class="lead mb-10 max-w-2xl">Focused conversations—not generic career coaching.</p>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        topics.items.map((item) => (
+          <article class="group surface p-5 transition hover:border-teal-500/30">
+            <h3 class="mb-2 text-base font-semibold text-white group-hover:text-teal-200">{item.title}</h3>
+            <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.desc}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

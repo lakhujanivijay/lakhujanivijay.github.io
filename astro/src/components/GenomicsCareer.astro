@@ -1,0 +1,83 @@
+---
+import { getLanding } from '../lib/landing';
+import { richText } from '../lib/markdown';
+
+const { genomics_career: c, booking_url } = getLanding();
+const career = c as {
+  title: string;
+  lead: string;
+  msc_phd_title: string;
+  msc_phd_body: string;
+  levels: { badge: string; stage: string; headline: string; body: string; bullets: string[] }[];
+  branches: { name: string; detail: string }[];
+  insight_title: string;
+  insight_body: string;
+  footnote: string;
+};
+---
+
+<section id="genomics-careers" class="section-pad border-t border-[var(--border)]">
+  <div class="container-site">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <h2 class="section-title mb-3">{career.title}</h2>
+      <p class="lead">{career.lead}</p>
+    </div>
+
+    <article class="surface-muted mb-10 p-6 sm:p-8">
+      <h3 class="mb-3 text-base font-semibold text-white">{career.msc_phd_title}</h3>
+      <div class="prose-site text-sm" set:html={richText(career.msc_phd_body)} />
+    </article>
+
+    <ol class="relative mb-12 space-y-0 border-l border-[var(--border)] pl-6 sm:pl-8">
+      {
+        career.levels.map((level, i) => (
+          <li class="relative pb-10 last:pb-0">
+            <span
+              class="absolute -left-[calc(0.75rem+1px)] top-1 flex size-6 items-center justify-center rounded-full border border-teal-500/50 bg-[var(--bg)] font-mono text-[10px] font-semibold text-teal-300"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <p class="font-mono text-xs uppercase tracking-wider text-teal-400/90">
+              {level.badge} · {level.stage}
+            </p>
+            <h3 class="mt-1 text-lg font-semibold text-white">{level.headline}</h3>
+            <p class="mt-2 text-sm text-[var(--text-muted)]">{level.body}</p>
+            <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
+              {level.bullets.map((b) => (
+                <li class="flex gap-2">
+                  <span class="text-teal-500/80">·</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mb-4 text-sm font-medium text-[var(--text-muted)]">Where senior careers often branch</p>
+    <div class="mb-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {
+        career.branches.map((b) => (
+          <div class="surface p-4">
+            <h4 class="text-sm font-semibold text-white">{b.name}</h4>
+            <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{b.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <article class="surface p-6 sm:p-8">
+      <h3 class="mb-3 text-base font-semibold text-white">{career.insight_title}</h3>
+      <div class="prose-site text-sm" set:html={richText(career.insight_body)} />
+      <p class="mt-4 text-sm text-[var(--text-muted)]">{career.footnote}</p>
+      <div class="mt-6 flex flex-wrap gap-4">
+        <a href={booking_url} class="btn-primary text-sm" target="_blank" rel="noopener noreferrer">
+          Map this to your stage in a 1:1
+        </a>
+        <a href="/articles/" class="link-accent">Read articles →</a>
+      </div>
+    </article>
+  </div>
+</section>

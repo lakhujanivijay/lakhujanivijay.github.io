@@ -1,0 +1,31 @@
+---
+const cards = [
+  {
+    title: 'Biotech & life sciences grads',
+    body: 'You want to move into bioinformatics but terminal, coding, and NGS feel foreign. You need an honest bridge from wet lab to dry lab—not another generic MOOC list.',
+  },
+  {
+    title: 'Bioinformatics grads & postgrads',
+    body: "You've studied the field but feel stuck on tools, portfolio, or what's next (job vs PhD). You need priorities and a story that sounds like you—not a textbook.",
+  },
+];
+---
+
+<section id="who-for" class="section-pad">
+  <div class="container-site">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <h2 class="section-title mb-3">Who this is for</h2>
+      <p class="lead">Two paths I see most often in 1:1 sessions—both valid, both fixable with structure.</p>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        cards.map((c) => (
+          <article class="surface-muted p-6 sm:p-8">
+            <h3 class="mb-3 text-lg font-semibold text-white">{c.title}</h3>
+            <p class="text-sm leading-relaxed text-[var(--text-muted)]">{c.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

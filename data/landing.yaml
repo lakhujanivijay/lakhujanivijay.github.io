@@ -1,5 +1,22 @@
 booking_url: "https://topmate.io/lakhujanivijay"
 
+# Google Form: name + email (required), phone optional. See docs/STARTER_PACK.md
+starter_pack:
+  enabled: true
+  google_form_embed: ""
+  google_form_url: ""
+  title: "Free bioinformatics starter pack"
+  lead: "A practical PDF-style roadmap: what to learn first, what to skip, and how to structure your first NGS portfolio project—no spam, no fake urgency."
+  includes:
+    - "High-level skills sequence (terminal → scripting → NGS → one project)"
+    - "30-day checklist you can adapt to MSc or biotech transition"
+    - "Portfolio & interview talking points for analyst roles"
+    - "Curated links to articles and interviews"
+  privacy_note: "You'll get the pack by email. Phone is optional—for a single WhatsApp tip about the pack if you add it. I don't sell your details."
+  form_hint: "Name and email required. Phone optional."
+  open_form_cta: "Open form in a new tab"
+  thanks_url: "/thanks/"
+
 hero:
   eyebrow: "Bioinformatics mentorship · 1:1 guidance"
   headline: "Stop guessing your next step in bioinformatics."
@@ -14,7 +31,7 @@ hero:
     Pipelines feel overwhelming. Tool names blur together. You're not sure if you're "industry ready"—or how to jump from biotech into dry-lab work.
     **Get a clear roadmap in a 1:1 session** with someone who's spent 15+ years across IT, CRO, clinical genomics, and product.
   primary_cta: "Book your 1:1 roadmap call"
-  secondary_cta: "Explore the learning path"
+  secondary_cta: "Get the free starter pack"
   avatar: "https://avatars.githubusercontent.com/u/9314053?s=400&v=4"
   card_role: "Director of Product Experience · Head of Clinical Bioinformatics"
   card_highlights:
@@ -178,6 +195,8 @@ faq:
       a: "Graduates and postgraduates in bioinformatics who feel stuck, plus biotech/life-science grads serious about moving into dry-lab/computational roles."
     - q: "Do I need to be an expert coder?"
       a: "No. Sessions meet you where you are. We prioritize the minimum viable skills for your target role and build from there."
+    - q: "Is the starter pack really free?"
+      a: "Yes. Share name and email (phone optional) in the Google Form and you'll get the pack by email. It's the same roadmap DNA as my 1:1 sessions—useful on its own; book Topmate when you want it personalized."
     - q: "How do I book?"
       a: "Use the Book 1:1 buttons—they open Topmate where you can see availability, pricing, and session types."
     - q: "What should I prepare?"

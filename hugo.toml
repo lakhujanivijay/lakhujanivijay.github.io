@@ -40,6 +40,11 @@ enableEmoji = true
 
 [menu]
   [[menu.main]]
+    identifier = "starter-pack"
+    name = "Starter pack"
+    url = "/#starter-pack"
+    weight = 4
+  [[menu.main]]
     identifier = "who"
     name = "Who it's for"
     url = "/#who-for"

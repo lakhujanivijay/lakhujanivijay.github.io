@@ -1,0 +1,37 @@
+{{- $p := hugo.Data.landing.starter_pack }}
+{{- if and $p $p.enabled }}
+{{- $embed := strings.TrimSpace ($p.google_form_embed | default "") }}
+{{- $url := strings.TrimSpace ($p.google_form_url | default "") }}
+{{- if not $url }}{{ $url = replace $embed "?embedded=true" "" }}{{ end }}
+{{- $configured := and (or $embed $url) (strings.Contains (or $embed $url) "docs.google.com/forms") (not (strings.Contains (or $embed $url) "YOUR_ID")) }}
+<section class="section section-muted" id="starter-pack">
+  <div class="section-head starter-pack-head">
+    <p class="eyebrow mono">Free download</p>
+    <h2>{{ $p.title }}</h2>
+    <p class="section-lead">{{ $p.lead }}</p>
+  </div>
+  <div class="starter-pack-grid">
+    <div class="starter-pack-copy">
+      <ul class="check-list starter-pack-includes">
+        {{- range $p.includes }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+      <p class="starter-pack-hint">{{ $p.form_hint }}</p>
+      <p class="starter-pack-privacy">{{ $p.privacy_note }}</p>
+      {{- if not $configured }}
+      <p class="starter-pack-setup card">Add <code>google_form_embed</code> in <code>data/landing.yaml</code> — see <code>docs/STARTER_PACK.md</code>.</p>
+      {{- else }}
+      <p class="starter-pack-external"><a class="link-inline" href="{{ $url }}" rel="noopener" target="_blank">{{ $p.open_form_cta }}</a></p>
+      {{- end }}
+    </div>
+    <div class="card starter-pack-form-wrap">
+      {{- if $configured }}
+      <iframe class="starter-pack-iframe" title="Request the bioinformatics starter pack" src="{{ $embed | default (printf "%s?embedded=true" $url) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      {{- else }}
+      <p class="starter-pack-placeholder">Google Form embed will appear here once configured. <a href="{{ $p.thanks_url | default "/thanks/" }}">Preview thank-you page</a></p>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

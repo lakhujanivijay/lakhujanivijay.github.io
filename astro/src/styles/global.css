@@ -406,6 +406,18 @@
     color: var(--accent);
   }
 
+  .starter-pack-iframe {
+    display: block;
+    width: 100%;
+    min-height: 32rem;
+    border: 0;
+    background: #fff;
+  }
+
+  .starter-pack-form {
+    min-height: 20rem;
+  }
+
   .theme-toggle {
     display: inline-flex;
     align-items: center;

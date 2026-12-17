@@ -743,6 +743,64 @@ body {
   }
 }
 
+/* Starter pack (Google Form) */
+.starter-pack-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .starter-pack-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.75rem;
+  }
+}
+
+.starter-pack-hint {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  margin: 0.75rem 0 0;
+}
+
+.starter-pack-privacy {
+  font-size: 0.78rem;
+  color: var(--secondary);
+  line-height: 1.5;
+  margin: 0.75rem 0 0;
+}
+
+.starter-pack-setup {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: var(--secondary);
+}
+
+.starter-pack-external {
+  margin-top: 1rem;
+}
+
+.starter-pack-form-wrap {
+  padding: 0;
+  overflow: hidden;
+  min-height: 20rem;
+}
+
+.starter-pack-iframe {
+  display: block;
+  width: 100%;
+  min-height: 32rem;
+  border: 0;
+  background: #fff;
+}
+
+.starter-pack-placeholder {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
 /* FAQ */
 .faq-item {
   border: 1px solid var(--border);

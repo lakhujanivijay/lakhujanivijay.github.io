@@ -1,0 +1,66 @@
+---
+import { getLanding } from '../lib/landing';
+import { isGoogleFormConfigured } from '../lib/forms';
+
+const landing = getLanding();
+const pack = landing.starter_pack;
+const show = pack?.enabled === true;
+
+const embed = show ? (pack.google_form_embed || '').trim() : '';
+const formUrl = show ? (pack.google_form_url || embed.replace('?embedded=true', '')).trim() : '';
+const configured = show && isGoogleFormConfigured(embed, formUrl);
+const thanksUrl = pack?.thanks_url || '/thanks/';
+---
+
+{
+  show && pack && (
+    <section id="starter-pack" class="section-pad border-t border-[var(--border)]">
+      <div class="container-site grid gap-10 lg:grid-cols-2 lg:gap-14 lg:items-start">
+        <div>
+          <p class="eyebrow mb-3">Free download</p>
+          <h2 class="section-title mb-4">{pack.title}</h2>
+          <p class="lead mb-6">{pack.lead}</p>
+          <ul class="mb-6 space-y-2 text-sm text-[var(--text-muted)]">
+            {pack.includes.map((item) => (
+              <li class="flex gap-2">
+                <span class="marker-icon">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="text-sm text-[var(--text-muted)]">{pack.form_hint}</p>
+          <p class="mt-4 text-xs leading-relaxed text-[var(--text-muted)]">{pack.privacy_note}</p>
+          {!configured && (
+            <p class="mt-6 rounded-lg border border-dashed border-[var(--border-strong)] p-4 text-sm text-[var(--text-muted)]">
+              Form URL not set yet. Add google_form_embed in data/landing.yaml (see docs/STARTER_PACK.md).
+            </p>
+          )}
+          {configured && (
+            <p class="mt-6">
+              <a href={formUrl} class="link-accent" target="_blank" rel="noopener noreferrer">
+                {pack.open_form_cta}
+              </a>
+            </p>
+          )}
+        </div>
+
+        <div class="starter-pack-form surface overflow-hidden">
+          {configured ? (
+            <iframe
+              title="Request the bioinformatics starter pack"
+              src={embed || `${formUrl}?embedded=true`}
+              class="starter-pack-iframe"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div class="flex min-h-[20rem] flex-col items-center justify-center gap-3 p-8 text-center text-sm text-[var(--text-muted)]">
+              <p>Google Form embed will appear here once configured.</p>
+              <a href={thanksUrl} class="link-accent">Preview thank-you page</a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

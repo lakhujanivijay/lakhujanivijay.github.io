@@ -390,12 +390,12 @@
     display: block;
     color: var(--text-muted);
     font-weight: 400;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
 
   .floating-book-cta {
-    padding: 0.5rem 1rem !important;
-    font-size: 0.9rem !important;
+    padding: 0.55rem 1.1rem !important;
+    font-size: var(--text-sm) !important;
   }
 
   .floating-book-dismiss {
@@ -468,6 +468,73 @@
 
   .starter-pack-form {
     min-height: 20rem;
+  }
+
+  .starter-pack-content h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.45rem);
+    margin: 2.25rem 0 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .starter-pack-content h2:first-of-type {
+    border-top: none;
+    margin-top: 0.5rem;
+  }
+
+  .starter-pack-content h3 {
+    font-size: 1.125rem;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--text);
+  }
+
+  .starter-pack-content ul {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.35rem;
+    line-height: var(--leading-body);
+  }
+
+  .starter-pack-content li {
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+  }
+
+  .starter-pack-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.25rem;
+    font-size: var(--text-sm);
+  }
+
+  .starter-pack-content th,
+  .starter-pack-content td {
+    border: 1px solid var(--border);
+    padding: 0.6rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .starter-pack-content th {
+    background: var(--bg-muted);
+    color: var(--text);
+  }
+
+  .starter-pack-content a {
+    color: var(--accent-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .starter-pack-content hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  .starter-pack-content input[type='checkbox'] {
+    margin-right: 0.4rem;
+    transform: scale(1.1);
   }
 
   .theme-toggle {

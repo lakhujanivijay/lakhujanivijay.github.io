@@ -21,9 +21,13 @@
       <p class="starter-pack-privacy">{{ $p.privacy_note }}</p>
       {{- if not $configured }}
       <p class="starter-pack-setup card">Add <code>google_form_embed</code> in <code>data/landing.yaml</code> — see <code>docs/STARTER_PACK.md</code>.</p>
-      {{- else }}
-      <p class="starter-pack-external"><a class="link-inline" href="{{ $url }}" rel="noopener" target="_blank">{{ $p.open_form_cta }}</a></p>
       {{- end }}
+      <p class="starter-pack-external">
+        <a class="link-inline" href="{{ $p.guide_url | default "/starter-pack/" }}">Preview the pack (no signup)</a>
+        {{- if $configured }}
+        · <a class="link-inline" href="{{ $url }}" rel="noopener" target="_blank">{{ $p.open_form_cta }}</a>
+        {{- end }}
+      </p>
     </div>
     <div class="card starter-pack-form-wrap">
       {{- if $configured }}

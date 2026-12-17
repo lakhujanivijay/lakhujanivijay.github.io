@@ -10,6 +10,7 @@ const embed = show ? (pack.google_form_embed || '').trim() : '';
 const formUrl = show ? (pack.google_form_url || embed.replace('?embedded=true', '')).trim() : '';
 const configured = show && isGoogleFormConfigured(embed, formUrl);
 const thanksUrl = pack?.thanks_url || '/thanks/';
+const guideUrl = pack?.guide_url || '/starter-pack/';
 ---
 
 {
@@ -35,13 +36,14 @@ const thanksUrl = pack?.thanks_url || '/thanks/';
               Form URL not set yet. Add google_form_embed in data/landing.yaml (see docs/STARTER_PACK.md).
             </p>
           )}
-          {configured && (
-            <p class="mt-6">
+          <p class="mt-6 flex flex-wrap gap-4">
+            <a href={guideUrl} class="link-accent">Preview the pack (no signup)</a>
+            {configured && (
               <a href={formUrl} class="link-accent" target="_blank" rel="noopener noreferrer">
                 {pack.open_form_cta}
               </a>
-            </p>
-          )}
+            )}
+          </p>
         </div>
 
         <div class="starter-pack-form surface overflow-hidden">

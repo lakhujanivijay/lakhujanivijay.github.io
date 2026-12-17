@@ -16,6 +16,7 @@ starter_pack:
   form_hint: "Name and email required. Phone optional."
   open_form_cta: "Open form in a new tab"
   thanks_url: "/thanks/"
+  guide_url: "/starter-pack/"
 
 hero:
   eyebrow: "Bioinformatics mentorship · 1:1 guidance"

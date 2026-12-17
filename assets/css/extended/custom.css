@@ -763,6 +763,74 @@ body {
   }
 }
 
+/* Starter pack guide page */
+.starter-pack-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem var(--gap) 3.5rem;
+}
+
+.starter-pack-page h2 {
+  font-size: 1.35rem;
+  margin: 2.25rem 0 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.starter-pack-page h2:first-of-type {
+  border-top: none;
+  margin-top: 1rem;
+}
+
+.starter-pack-page h3 {
+  font-size: 1.1rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.starter-pack-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.starter-pack-page th,
+.starter-pack-page td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.starter-pack-page th {
+  background: color-mix(in srgb, var(--entry) 90%, transparent);
+}
+
+.starter-pack-page ul {
+  padding-left: 1.25rem;
+  margin: 0.75rem 0 1rem;
+  line-height: 1.65;
+}
+
+.starter-pack-page li {
+  margin-bottom: 0.35rem;
+}
+
+.starter-pack-page input[type='checkbox'] {
+  margin-right: 0.35rem;
+}
+
+.starter-pack-footer {
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.35rem;
+  text-align: center;
+}
+
+.starter-pack-footer p {
+  color: var(--secondary);
+  margin-bottom: 0.75rem;
+}
+
 /* Starter pack (Google Form) */
 .starter-pack-grid {
   display: grid;

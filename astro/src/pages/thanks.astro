@@ -2,22 +2,27 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLanding } from '../lib/landing';
 
-const { booking_url } = getLanding();
+const { booking_url, starter_pack } = getLanding();
+const guideUrl = starter_pack?.guide_url || '/starter-pack/';
 ---
 
 <BaseLayout title="Thanks — Starter pack" description="You're on the list for the bioinformatics starter pack.">
   <article class="section-pad container-site max-w-xl text-center sm:text-left">
     <p class="eyebrow mb-3">Starter pack</p>
     <h1 class="section-title mb-4">You're in</h1>
-    <p class="lead mb-6">
-      Thanks for signing up. Check your email for the starter pack link (and your spam folder once, just in case).
+    <p class="lead mb-6">Thanks for signing up. Your guide is ready—videos, checklist, and project ideas included.</p>
+
+    <p class="mb-8">
+      <a href={guideUrl} class="btn-primary">Open the bioinformatics starter pack</a>
     </p>
+
     <p class="mb-8 text-sm text-[var(--text-muted)]">
-      When you're ready to personalize the roadmap, book a 1:1—we'll turn the checklist into a plan that fits your background and timeline.
+      We'll email you this link when we can—check spam once. When you're ready for a personalized plan,
+      book a 1:1 and we'll turn the checklist into steps that fit your background.
     </p>
     <div class="flex flex-wrap justify-center gap-3 sm:justify-start">
-      <a href={booking_url} class="btn-primary text-sm" target="_blank" rel="noopener noreferrer"> Book on Topmate </a>
-      <a href="/#starter-pack" class="btn-ghost text-sm">Back to the form</a>
+      <a href={booking_url} class="btn-ghost text-sm" target="_blank" rel="noopener noreferrer"> Book on Topmate </a>
+      <a href="/#starter-pack" class="link-accent text-sm">Back to the form</a>
       <a href="/" class="link-accent text-sm">Home</a>
     </div>
   </article>

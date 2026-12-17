@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getStarterPackPage } from '../lib/starterPackPage';
+
+const page = getStarterPackPage();
+const bookingUrl = 'https://topmate.io/lakhujanivijay';
+---
+
+<BaseLayout title={`${page.title} — Vijay Lakhujani`} description={page.description}>
+  <article class="starter-pack-page section-pad container-site max-w-3xl">
+    <div class="starter-pack-content prose-site md-content" set:html={page.html} />
+    <footer class="starter-pack-footer surface-muted mt-12 p-6 text-center sm:text-left">
+      <p class="mb-4 text-[var(--text-muted)]">Want this mapped to your background and timeline?</p>
+      <a href={bookingUrl} class="btn-primary" target="_blank" rel="noopener noreferrer">Book a 1:1 on Topmate</a>
+      <a href="/#starter-pack" class="link-accent ml-4">Share the form with a friend</a>
+    </footer>
+  </article>
+</BaseLayout>

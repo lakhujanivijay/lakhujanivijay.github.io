@@ -34,11 +34,31 @@ starter_pack:
 
 ## 3. Deliver the pack
 
-**Manual (start here):** Form responses → Google Sheet → email each student a Drive link to your PDF/Doc.
+The **live starter pack** is a site page you maintain in git:
 
-**Automate later:** Apps Script on the Sheet, or Zapier/Make: new row → Gmail with link.
+- **URL:** [https://lakhujanivijay.github.io/starter-pack/](https://lakhujanivijay.github.io/starter-pack/)
+- **Source:** [`content/starter-pack.md`](../content/starter-pack.md) (videos, checklist, links, portfolio ideas)
 
-Store the PDF on Google Drive (link sharing: anyone with link). Do not put a private mailing list in the public repo.
+After someone submits the form:
+
+**Manual (start here):** Form responses → Google Sheet → send a short email:
+
+```text
+Subject: Your bioinformatics starter pack
+
+Hi [Name],
+
+Here’s your starter pack (videos, 30-day checklist, project ideas):
+https://lakhujanivijay.github.io/starter-pack/
+
+If you want this tailored to your background, book a 1:1: https://topmate.io/lakhujanivijay
+
+— Vijay
+```
+
+**Automate later:** Apps Script on the Sheet, or Zapier/Make: new row → send the email above.
+
+You can also redirect the form straight to `/thanks/`, which links to `/starter-pack/`. Do not store student emails in the repo.
 
 ## 4. Form fields must match
 

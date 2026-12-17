@@ -111,6 +111,53 @@ roadmap:
       title: "Position & apply"
       desc: "Resume, GitHub, and interview story aligned to the roles you actually want."
 
+genomics_career:
+  title: "A career map in bioinformatics & genomics"
+  lead: "There isn’t one guaranteed path—but there are patterns. This is a rough map shaped by years in clinical genomics, product, and mentoring MSc and PhD grads."
+  msc_phd_title: "Post-MSc vs post-PhD?"
+  msc_phd_body: |
+    **PhD grads** often leave with depth in a biological niche, plus experience designing and owning larger projects. **MSc grads** usually have broader exposure across tools and datasets, with less time in one specialty. Neither is “better”—your next step depends on what you can *show* (projects, judgment, communication), not only your degree title.
+  levels:
+    - badge: "Junior"
+      stage: "0–2 years after MSc"
+      headline: "Stay balanced; learn on real data"
+      body: "You’re still assembling the toolkit. Ideal roles feel varied—not hyper-specialised too early."
+      bullets:
+        - "Run analyses end-to-end where you can see QC, not only final plots"
+        - "Ship small features, fix bugs, read code reviews"
+        - "Learn formats (FASTQ, BAM, VCF) and the biology behind the assay"
+        - "Map the ecosystem: workflows, versioning, reproducibility, metadata"
+    - badge: "Mid-level"
+      stage: "2–4 years after MSc · or early post-PhD"
+      headline: "Depth, ownership, and a growing niche"
+      body: "Coding feels more natural; you troubleshoot without panic. You start becoming the person others ask about *something specific*."
+      bullets:
+        - "Own medium-complexity features or analysis streams"
+        - "Support junior colleagues and document decisions"
+        - "Build judgement on when a result is biologically plausible vs pipeline artefact"
+        - "Explore edges of your niche—don’t freeze too soon"
+    - badge: "Senior"
+      stage: "4–6+ years after MSc · ~2+ years post-PhD"
+      headline: "Branch deliberately—keep the biology"
+      body: "Strong domain knowledge lets you choose how you grow. Many genomics careers fork here:"
+      bullets:
+        - "Pick a lane that matches interest *and* market need"
+        - "Stay close enough to biology that you can sanity-check outputs"
+        - "Avoid years on a hyper-niche assay with no transferable story"
+  branches:
+    - name: "Engineering"
+      detail: "Pipelines, infra, cloud, workflow reliability"
+    - name: "Analysis"
+      detail: "Domain depth, stats, interpretation, reporting"
+    - name: "ML / AI"
+      detail: "Feature stores, evaluation, clinically sane metrics"
+    - name: "Product & UX"
+      detail: "Dashboards, analyst-facing tools, clarity over black boxes"
+  insight_title: "Genomics literacy still wins"
+  insight_body: |
+    LLMs can help you write code faster—they still won’t tell you if a variant call or expression pattern **makes biological sense**. Reasoning with real genomics data, asking the right QC questions, and knowing what an assay actually measures: that’s what keeps bioinformaticians relevant in clinical and industry settings.
+  footnote: "Larger labs and product teams often expose you to more assay types, mentorship, and better engineering habits—worth factoring into job choices, especially early on."
+
 testimonials:
   title: "What mentees say"
   note: "Feedback from 1:1 sessions on Topmate."

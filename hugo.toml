@@ -50,8 +50,13 @@ enableEmoji = true
     url = "/#topics"
     weight = 10
   [[menu.main]]
+    identifier = "genomics-careers"
+    name = "Career map"
+    url = "/#genomics-careers"
+    weight = 12
+  [[menu.main]]
     identifier = "roadmap"
-    name = "Roadmap"
+    name = "Skills"
     url = "/#roadmap"
     weight = 15
   [[menu.main]]

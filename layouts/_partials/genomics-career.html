@@ -1,0 +1,48 @@
+{{- $c := hugo.Data.landing.genomics_career }}
+{{- $book := hugo.Data.landing.booking_url }}
+<section class="section section-muted" id="genomics-careers">
+  <div class="section-head">
+    <h2>{{ $c.title }}</h2>
+    <p class="section-lead">{{ $c.lead }}</p>
+  </div>
+
+  <article class="card career-callout">
+    <h3>{{ $c.msc_phd_title }}</h3>
+    <div class="md-content">{{ $c.msc_phd_body | markdownify }}</div>
+  </article>
+
+  <div class="career-levels">
+    {{- range $c.levels }}
+    <article class="card career-level">
+      <p class="career-badge mono">{{ .badge }} · {{ .stage }}</p>
+      <h3>{{ .headline }}</h3>
+      <p class="career-level-body">{{ .body }}</p>
+      <ul class="check-list">
+        {{- range .bullets }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    </article>
+    {{- end }}
+  </div>
+
+  <div class="career-branches-wrap">
+    <h3 class="career-subhead">Where senior careers often branch</h3>
+    <div class="card-grid four-col career-branches">
+      {{- range $c.branches }}
+      <article class="card card-accent">
+        <h4>{{ .name }}</h4>
+        <p>{{ .detail }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+
+  <article class="card career-insight">
+    <h3>{{ $c.insight_title }}</h3>
+    <div class="md-content">{{ $c.insight_body | markdownify }}</div>
+    <p class="career-footnote">{{ $c.footnote }}</p>
+    <p class="career-cta">
+      <a class="btn btn-primary" href="{{ $book }}" rel="noopener" target="_blank">Map this to your stage in a 1:1</a>
+      <a class="link-inline" href="/articles/">Read articles →</a>
+    </p>
+  </article>
+</section>

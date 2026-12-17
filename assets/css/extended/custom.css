@@ -416,6 +416,15 @@ body {
   .three-col {
     grid-template-columns: repeat(3, 1fr);
   }
+  .four-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .four-col {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .card {
@@ -493,6 +502,83 @@ body {
 
 .tracks-cta {
   margin-top: 1.5rem;
+}
+
+/* Genomics career map */
+.career-callout {
+  margin-bottom: 1.25rem;
+}
+
+.career-callout h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.career-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.career-badge {
+  font-size: 0.78rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem;
+}
+
+.career-level-body {
+  color: var(--secondary);
+  font-size: 0.92rem;
+  margin-bottom: 0.25rem;
+}
+
+.career-subhead {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  color: var(--secondary);
+}
+
+.career-branches-wrap {
+  margin-bottom: 1.5rem;
+}
+
+.career-branches h4 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.career-branches p {
+  font-size: 0.88rem;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.career-insight h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.career-footnote {
+  font-size: 0.88rem;
+  color: var(--secondary);
+  margin: 1rem 0 0;
+}
+
+.career-cta {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.md-content p {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 /* Roadmap */

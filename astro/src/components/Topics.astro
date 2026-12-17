@@ -12,8 +12,8 @@ const { topics } = getLanding();
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {
         topics.items.map((item) => (
-          <article class="group surface p-5 transition hover:border-teal-500/30">
-            <h3 class="mb-2 text-base font-semibold text-white group-hover:text-teal-200">{item.title}</h3>
+          <article class="group surface hover-surface-accent p-5 transition">
+            <h3 class="hover-title-accent mb-2 text-base font-semibold text-[var(--text)] group-hover:text-[var(--accent)]">{item.title}</h3>
             <p class="text-sm leading-relaxed text-[var(--text-muted)]">{item.desc}</p>
           </article>
         ))

@@ -40,7 +40,7 @@ const posts = [
   <article class="section-pad container-site max-w-2xl">
     <h1 class="section-title mb-4">Articles</h1>
     <p class="lead mb-8">
-      Articles and interviews on <strong class="text-white">bioinformatics</strong>, <strong class="text-white">NGS</strong>, <strong class="text-white">clinical genomics</strong>, and building a career in computational biology.
+      Articles and interviews on <strong class="text-[var(--text)]">bioinformatics</strong>, <strong class="text-[var(--text)]">NGS</strong>, <strong class="text-[var(--text)]">clinical genomics</strong>, and building a career in computational biology.
     </p>
 
     <div class="mb-10 flex flex-wrap gap-3">
@@ -57,7 +57,7 @@ const posts = [
       {
         posts.map((p) => (
           <li>
-            <a href={p.href} class="text-base font-semibold text-white hover:text-teal-200" target="_blank" rel="noopener noreferrer">
+            <a href={p.href} class="hover-title-accent text-base font-semibold text-[var(--text)] hover:text-[var(--accent)]" target="_blank" rel="noopener noreferrer">
               {p.title}
             </a>
             <p class="mt-1 text-sm text-[var(--text-muted)]">{p.meta}</p>

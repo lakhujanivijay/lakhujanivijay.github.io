@@ -9,10 +9,10 @@ const { faq } = getLanding();
     {
       faq.items.map((item, i) => (
         <details class="group surface overflow-hidden" open={i === 0}>
-          <summary class="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-white marker:content-none [&::-webkit-details-marker]:hidden">
-            <span class="flex items-center justify-between gap-3">
-              {item.q}
-              <span class="text-teal-400 transition group-open:rotate-45" aria-hidden="true">+</span>
+            <summary class="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-[var(--text)] marker:content-none [&::-webkit-details-marker]:hidden">
+              <span class="flex items-center justify-between gap-3">
+                {item.q}
+                <span class="marker-icon transition group-open:rotate-45" aria-hidden="true">+</span>
             </span>
           </summary>
           <div class="border-t border-[var(--border)] px-5 pb-4 pt-2 text-sm leading-relaxed text-[var(--text-muted)]">{item.a}</div>

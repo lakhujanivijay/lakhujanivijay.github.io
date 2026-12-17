@@ -32,7 +32,7 @@ const social = [
       <h1 class="display-title mb-5">{h.headline}</h1>
       <p class="mb-2 text-lg text-[var(--text-muted)]">
         <span>{h.typewriter_prefix}</span>
-        <span id="typewriter" class="font-medium text-teal-300" aria-live="polite"></span>
+        <span id="typewriter" class="text-highlight font-medium" aria-live="polite"></span>
       </p>
       <p class="sr-only">{h.typewriter_lines.join(' ')}</p>
       <div class="prose-site mb-8 max-w-lg text-base" set:html={richText(h.subheadline)} />
@@ -57,11 +57,11 @@ const social = [
           class="mb-5 size-28 rounded-2xl border border-[var(--border)] object-cover shadow-lg"
           loading="eager"
         />
-        <p class="mb-3 text-sm font-medium leading-snug text-white">{h.card_role}</p>
+        <p class="mb-3 text-sm font-medium leading-snug text-[var(--text)]">{h.card_role}</p>
         <ul class="mb-6 w-full space-y-2 text-left text-sm text-[var(--text-muted)]">
           {h.card_highlights.map((line) => (
             <li class="flex gap-2">
-              <span class="mt-1.5 size-1.5 shrink-0 rounded-full bg-teal-400" aria-hidden="true"></span>
+              <span class="marker-dot mt-1.5 size-1.5" aria-hidden="true"></span>
               <span>{line}</span>
             </li>
           ))}
@@ -71,7 +71,7 @@ const social = [
             social.map((s) => (
               <a
                 href={s.href}
-                class="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition hover:border-teal-500/40 hover:text-white"
+                class="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] transition hover:border-[color-mix(in_srgb,var(--accent-dim)_45%,transparent)] hover:text-[var(--text)]"
                 target={s.href.startsWith('mailto') ? undefined : '_blank'}
                 rel={s.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
               >

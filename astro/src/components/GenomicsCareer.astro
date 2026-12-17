@@ -24,7 +24,7 @@ const career = c as {
     </div>
 
     <article class="surface-muted mb-10 p-6 sm:p-8">
-      <h3 class="mb-3 text-base font-semibold text-white">{career.msc_phd_title}</h3>
+      <h3 class="mb-3 text-base font-semibold text-[var(--text)]">{career.msc_phd_title}</h3>
       <div class="prose-site text-sm" set:html={richText(career.msc_phd_body)} />
     </article>
 
@@ -33,20 +33,20 @@ const career = c as {
         career.levels.map((level, i) => (
           <li class="relative pb-10 last:pb-0">
             <span
-              class="absolute -left-[calc(0.75rem+1px)] top-1 flex size-6 items-center justify-center rounded-full border border-teal-500/50 bg-[var(--bg)] font-mono text-[10px] font-semibold text-teal-300"
+              class="absolute -left-[calc(0.75rem+1px)] top-1 flex size-6 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--accent-dim)_50%,transparent)] bg-[var(--bg)] font-mono text-[10px] font-semibold text-[var(--accent)]"
               aria-hidden="true"
             >
               {i + 1}
             </span>
-            <p class="font-mono text-xs uppercase tracking-wider text-teal-400/90">
+            <p class="text-highlight-dim font-mono text-xs uppercase tracking-wider">
               {level.badge} · {level.stage}
             </p>
-            <h3 class="mt-1 text-lg font-semibold text-white">{level.headline}</h3>
+            <h3 class="mt-1 text-lg font-semibold text-[var(--text)]">{level.headline}</h3>
             <p class="mt-2 text-sm text-[var(--text-muted)]">{level.body}</p>
             <ul class="mt-4 space-y-1.5 text-sm text-[var(--text-muted)]">
               {level.bullets.map((b) => (
                 <li class="flex gap-2">
-                  <span class="text-teal-500/80">·</span>
+                  <span class="marker-icon">·</span>
                   <span>{b}</span>
                 </li>
               ))}
@@ -61,7 +61,7 @@ const career = c as {
       {
         career.branches.map((b) => (
           <div class="surface p-4">
-            <h4 class="text-sm font-semibold text-white">{b.name}</h4>
+            <h4 class="text-sm font-semibold text-[var(--text)]">{b.name}</h4>
             <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">{b.detail}</p>
           </div>
         ))
@@ -69,7 +69,7 @@ const career = c as {
     </div>
 
     <article class="surface p-6 sm:p-8">
-      <h3 class="mb-3 text-base font-semibold text-white">{career.insight_title}</h3>
+      <h3 class="mb-3 text-base font-semibold text-[var(--text)]">{career.insight_title}</h3>
       <div class="prose-site text-sm" set:html={richText(career.insight_body)} />
       <p class="mt-4 text-sm text-[var(--text-muted)]">{career.footnote}</p>
       <div class="mt-6 flex flex-wrap gap-4">

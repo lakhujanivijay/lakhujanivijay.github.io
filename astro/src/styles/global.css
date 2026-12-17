@@ -4,15 +4,23 @@
 
 @layer base {
   :root {
-    --bg: #05070d;
-    --bg-elevated: #0c1019;
-    --bg-muted: #111827;
-    --border: rgba(148, 163, 184, 0.12);
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent: #14b8a6;
-    --accent-soft: rgba(20, 184, 166, 0.12);
-    --accent-blue: #38bdf8;
+    /* Warm ink — stone neutrals, no blue-teal cast */
+    --bg: #0a0908;
+    --bg-elevated: #141210;
+    --bg-muted: #1c1917;
+    --border: rgba(245, 240, 232, 0.09);
+    --border-strong: rgba(245, 240, 232, 0.16);
+    --text: #f5f0e8;
+    --text-muted: #a8a29e;
+    --accent: #e8d5b5;
+    --accent-dim: #b8956a;
+    --accent-soft: rgba(232, 213, 181, 0.1);
+    --accent-link: #9eb8f7;
+    --cta-bg: #f5f0e8;
+    --cta-text: #1c1917;
+    --cta-shadow: rgba(245, 240, 232, 0.12);
+    --glow-warm: rgba(217, 119, 6, 0.07);
+    --glow-cool: rgba(158, 184, 247, 0.05);
     --radius: 0.75rem;
     --font-sans: 'DM Sans', system-ui, sans-serif;
     --font-display: 'Instrument Sans', var(--font-sans);
@@ -36,14 +44,14 @@
     background-color: var(--bg);
     color: var(--text);
     background-image:
-      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.08), transparent),
-      radial-gradient(ellipse 40% 30% at 100% 0%, rgba(20, 184, 166, 0.06), transparent);
+      radial-gradient(ellipse 75% 55% at 50% -25%, var(--glow-warm), transparent 55%),
+      radial-gradient(ellipse 45% 35% at 100% 15%, var(--glow-cool), transparent 50%);
     background-attachment: fixed;
   }
 
   ::selection {
-    background: rgba(20, 184, 166, 0.35);
-    color: #fff;
+    background: rgba(232, 213, 181, 0.35);
+    color: var(--text);
   }
 }
 
@@ -59,19 +67,21 @@
 
   .eyebrow {
     @apply text-xs font-semibold uppercase tracking-[0.14em];
-    color: var(--accent);
+    color: var(--accent-dim);
   }
 
   .display-title {
     font-family: var(--font-display);
     @apply text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.25rem];
     letter-spacing: -0.03em;
+    color: var(--text);
   }
 
   .section-title {
     font-family: var(--font-display);
     @apply text-2xl font-semibold tracking-tight sm:text-3xl;
     letter-spacing: -0.02em;
+    color: var(--text);
   }
 
   .lead {
@@ -86,44 +96,108 @@
   }
 
   .surface-muted {
-    background: color-mix(in srgb, var(--bg-muted) 90%, transparent);
+    background: color-mix(in srgb, var(--bg-muted) 92%, transparent);
     border: 1px solid var(--border);
     border-radius: var(--radius);
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition;
-    background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 8px 24px rgba(13, 148, 136, 0.25);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition;
+    background: var(--cta-bg);
+    color: var(--cta-text);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.55) inset,
+      0 12px 32px var(--cta-shadow);
   }
 
   .btn-primary:hover {
-    filter: brightness(1.06);
+    filter: brightness(1.04);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 14px 36px rgba(245, 240, 232, 0.18);
   }
 
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-medium transition;
-    border-color: var(--border);
+    border-color: var(--border-strong);
     color: var(--text);
     background: transparent;
   }
 
   .btn-ghost:hover {
     background: var(--accent-soft);
-    border-color: rgba(20, 184, 166, 0.35);
+    border-color: color-mix(in srgb, var(--accent-dim) 45%, transparent);
   }
 
   .link-accent {
     @apply text-sm font-medium underline-offset-4 hover:underline;
-    color: var(--accent-blue);
+    color: var(--accent-link);
+  }
+
+  .text-highlight {
+    color: var(--accent);
+  }
+
+  .text-highlight-dim {
+    color: var(--accent-dim);
+  }
+
+  .marker-dot {
+    @apply shrink-0 rounded-full;
+    background: var(--accent-dim);
+  }
+
+  .marker-icon {
+    color: var(--accent-dim);
+  }
+
+  .card-featured {
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-dim) 42%, transparent);
+  }
+
+  .hover-surface-accent:hover {
+    border-color: color-mix(in srgb, var(--accent-dim) 35%, var(--border));
+  }
+
+  .hover-title-accent:hover {
+    color: var(--accent);
+  }
+
+  .booking-panel {
+    @apply relative overflow-hidden rounded-2xl border px-6 py-12 text-center sm:px-12;
+    border-color: color-mix(in srgb, var(--accent-dim) 28%, transparent);
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--bg-muted) 80%, #451a03 20%),
+      var(--bg-elevated)
+    );
+  }
+
+  .booking-panel-glow {
+    @apply pointer-events-none absolute inset-0;
+    background: radial-gradient(circle at 50% 0%, var(--glow-warm), transparent 58%);
   }
 
   .prose-site strong {
-    @apply font-semibold text-white;
+    @apply font-semibold;
+    color: var(--text);
   }
 
   .prose-site p {
     @apply leading-relaxed;
     color: var(--text-muted);
+  }
+
+  .track-tab {
+    color: var(--text-muted);
+  }
+
+  .track-tab.is-active {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  .track-tab:hover:not(.is-active) {
+    color: var(--text);
   }
 }

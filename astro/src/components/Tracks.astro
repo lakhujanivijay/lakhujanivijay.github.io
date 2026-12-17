@@ -53,10 +53,7 @@ const panels = [
             aria-selected={i === 0}
             aria-controls={p.id}
             data-track-tab={p.id}
-            class:list={[
-              'track-tab rounded-lg px-4 py-2.5 text-left text-sm font-medium transition sm:text-center',
-              i === 0 ? 'bg-[var(--accent-soft)] text-white' : 'text-[var(--text-muted)] hover:text-white',
-            ]}
+            class:list={['track-tab rounded-lg px-4 py-2.5 text-left text-sm font-medium transition sm:text-center', i === 0 && 'is-active']}
           >
             {p.label}
           </button>
@@ -73,12 +70,12 @@ const panels = [
           data-track-panel={p.id}
           class:list={['max-w-3xl', i === 0 ? '' : 'hidden']}
         >
-          <h3 class="mb-3 text-xl font-semibold text-white">{p.title}</h3>
+          <h3 class="mb-3 text-xl font-semibold text-[var(--text)]">{p.title}</h3>
           <div class="prose-site mb-5 text-sm" set:html={richText(p.body)} />
           <ul class="mb-6 space-y-2 text-sm text-[var(--text-muted)]">
             {p.bullets.map((b) => (
               <li class="flex gap-2">
-                <span class="text-teal-400">→</span>
+                <span class="marker-icon">→</span>
                 <span>{b}</span>
               </li>
             ))}
@@ -101,9 +98,7 @@ const panels = [
       tabs.forEach((t) => {
         const on = t.getAttribute('data-track-tab') === id;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.classList.toggle('bg-[var(--accent-soft)]', on);
-        t.classList.toggle('text-white', on);
-        t.classList.toggle('text-[var(--text-muted)]', !on);
+        t.classList.toggle('is-active', on);
       });
       panels.forEach((p) => {
         p.classList.toggle('hidden', p.getAttribute('data-track-panel') !== id);

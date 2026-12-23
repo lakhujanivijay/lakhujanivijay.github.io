@@ -1,8 +1,7 @@
 name: Deploy Hugo site to Pages
 
+# Hugo is no longer the default Pages deploy — use workflow_dispatch to rebuild the legacy site.
 on:
-  push:
-    branches: [master]
   workflow_dispatch:
 
 permissions:

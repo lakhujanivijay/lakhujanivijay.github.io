@@ -889,6 +889,10 @@ body {
   font-size: 0.9rem;
 }
 
+.starter-pack-embed-fallback[hidden] {
+  display: none !important;
+}
+
 .starter-pack-embed-fallback {
   padding: 1.5rem 1.25rem;
   text-align: center;

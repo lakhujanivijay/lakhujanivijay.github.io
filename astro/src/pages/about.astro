@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const bookingUrl = 'https://topmate.io/lakhujanivijay';
-const avatar = 'https://avatars.githubusercontent.com/u/9314053?s=400&v=4';
+const journeyPoster = '/images/about-journey-poster.jpg';
 
 const links = [
   { label: 'GitHub', href: 'https://github.com/lakhujanivijay' },
@@ -14,14 +14,35 @@ const links = [
 ---
 
 <BaseLayout title="About — Vijay Lakhujani" description="Bioinformatics mentor, clinical genomics leader, Biostars moderator.">
-  <article class="section-pad container-site max-w-2xl">
-    <img
-      src={avatar}
-      alt="Vijay Lakhujani"
-      width="128"
-      height="128"
-      class="mb-6 size-32 rounded-2xl border border-[var(--border)] object-cover"
-    />
+  <article class="section-pad container-site max-w-3xl">
+    <figure class="about-journey-poster mb-10">
+      <img
+        src={journeyPoster}
+        alt="Vijay Lakhujani's journey from a bioinformatics student at Accelerating Biology 2012 at CDAC Pune to keynote speaker at AUGMET Catalyst in Ahmedabad, 2025"
+        width={1200}
+        height={512}
+        class="about-journey-poster__img"
+        loading="eager"
+        decoding="async"
+      />
+      <figcaption class="about-journey-poster__headline">
+        <p class="about-journey-poster__eyebrow">Student → keynote</p>
+        <div class="about-journey-poster__timeline">
+          <div class="about-journey-poster__milestone about-journey-poster__milestone--start">
+            <span class="about-journey-poster__year">2012</span>
+            <span class="about-journey-poster__event">Symposium on Accelerating Biology</span>
+            <span class="about-journey-poster__place">CDAC Pune</span>
+          </div>
+          <span class="about-journey-poster__connector" aria-hidden="true" />
+          <div class="about-journey-poster__milestone about-journey-poster__milestone--end">
+            <span class="about-journey-poster__year">2025</span>
+            <span class="about-journey-poster__event">AUGMET Catalyst keynote</span>
+            <span class="about-journey-poster__place">Ahmedabad</span>
+          </div>
+        </div>
+      </figcaption>
+    </figure>
+
     <div class="mb-8 flex flex-wrap gap-2">
       {
         links.map((l) => (
@@ -41,9 +62,26 @@ const links = [
       <p>
         Hey — I'm <strong>Vijay</strong>. If you're reading this, you might be juggling course notes, GitHub repos, and job posts and wondering whether you're on the right track. I've been exactly where you are.
       </p>
+
+      <h2 class="text-xl font-semibold text-[var(--text)]">From student at a Pune symposium to keynote in Ahmedabad</h2>
       <p>
-        I didn't start with everything figured out. I chose bioinformatics when teachers were skeptical, learned Linux from scratch, and slowly moved from analyst work to leading <strong>clinical bioinformatics</strong> and <strong>genomics software</strong> teams. Today I'm Director of Product Experience and Head of Clinical Bioinformatics — but I still remember when pipelines and job descriptions felt like another language.
+        In <strong>2012</strong>, I was a bioinformatics student at the <strong>Symposium on Accelerating Biology</strong> at <strong>CDAC Pune</strong> — wide-eyed, badge on, still learning what “NGS” even meant in practice. I didn't come from a famous lab or a straight line into genomics. I chose bioinformatics when a lot of people around me were skeptical, taught myself Linux the hard way, and kept showing up at conferences and forums even when I felt behind everyone else.
       </p>
+      <p>
+        Years of analyst work, pipelines, clinical reporting, and product design later, that same curiosity became leadership. Today I'm <strong>Head of Clinical Bioinformatics</strong> and <strong>Director of Product Experience</strong> — building genomics software labs actually use and mentoring people who want a clearer path than I had.
+      </p>
+      <p>
+        In <strong>December 2025</strong>, I stood on stage at the <strong>AUGMET Catalyst</strong> conference in <strong>Ahmedabad</strong> to deliver a keynote — a full circle from the student in the hoodie at Accelerating Biology to speaking about clinical genomics and product experience in front of the community that once intimidated me.
+      </p>
+
+      <blockquote class="about-journey-quote border-l-4 border-[var(--accent)] pl-5 italic text-[var(--text)]">
+        If I could go from that conference floor in Pune to this stage in Ahmedabad, you can build your version of this career too — one honest step, one skill, one project at a time.
+      </blockquote>
+
+      <p>
+        I didn't start with everything figured out. I still remember when pipelines and job descriptions felt like another language. That memory is why I mentor: so you spend less time guessing and more time building work you're proud of.
+      </p>
+
       <h2 class="text-xl font-semibold text-[var(--text)]">What I do day to day</h2>
       <p>
         I build tools and products that labs use for NGS, reporting, and clinical genomics. I also mentor students and grads in 1:1 sessions: roadmaps, portfolios, interviews, and the "what do I learn next?" question.

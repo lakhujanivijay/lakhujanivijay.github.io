@@ -11,7 +11,7 @@ Three palettes share the same layout; tokens live in `src/styles/global.css`.
 ## Controls
 
 - **Sun / moon button** (header, Alt+T): quick **light ↔ last dark** (Warm or Slate).
-- **Palette dropdown**: pick any theme directly. Choice is stored in `localStorage` as `pref-theme`.
+- **Header toggle**: light / warm dark only. Choice is stored in `localStorage` as `pref-theme`.
 
 ## Try another direction?
 
